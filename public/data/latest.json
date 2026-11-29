@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T03:28:41.106Z",
+  "generatedAt": "2026-11-29T05:05:14.471Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-11-29T01:29:13.424Z",
+      "fetchedAt": "2026-11-29T05:03:43.196Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-11-29T01:28:20.035Z",
+      "fetchedAt": "2026-11-29T05:01:54.757Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -799,11 +799,11 @@
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 30,
-        "averageRequestCost": 0.00822,
-        "averageRequestsPerMonth": 3649.6350364963505,
-        "normalizedRequestsPer10": 3649.63503649635,
+        "averageRequestCost": 0.01644,
+        "averageRequestsPerMonth": 1824.8175182481752,
+        "normalizedRequestsPer10": 1824.817518248175,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.00274
+        "effectiveRequestCostAtPaidPrice": 0.00548
       },
       "commandCode": null,
       "freeIncluded": {
