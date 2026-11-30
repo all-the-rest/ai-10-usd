@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T17:05:03.147Z",
+  "generatedAt": "2026-11-30T17:09:36.601Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -234,7 +234,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-11-30T15:02:14.086Z",
+      "fetchedAt": "2026-11-30T17:07:33.027Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2752,15 +2752,15 @@
         "effectiveRequestCostAtPaidPrice": 0.004158266666666666
       },
       "commandCode": {
-        "sourceName": "Step 5 Preview",
+        "sourceName": "Step 5",
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 20,
-        "averageRequestCost": 0.0037374,
-        "averageRequestsPerMonth": 5351.313747525017,
-        "normalizedRequestsPer10": 4968.722142548762,
+        "averageRequestCost": 0.0062374,
+        "averageRequestsPerMonth": 3206.4642318914935,
+        "normalizedRequestsPer10": 2977.218414012529,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.0020125899
+        "effectiveRequestCostAtPaidPrice": 0.0033588398999999996
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -2768,8 +2768,8 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 2563.8739686301424,
-        "advantagePercent": 106.612716612891,
+        "normalizedDifference": 572.3702400939092,
+        "advantagePercent": 23.800680903744993,
         "winner": "commandCode"
       }
     },
@@ -2866,9 +2866,9 @@
         "count": 24,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 36971.230928578276,
+        "mean": 36888.25160655593,
         "median": 15915.14854871099,
-        "p25": 4668.912593384413,
+        "p25": 4030.704885705386,
         "p75": 38568.501962416354
       }
     },
@@ -2876,9 +2876,9 @@
       "count": 24,
       "min": 179.81612983378454,
       "max": 195056.0163109146,
-      "mean": 27291.440287025343,
+      "mean": 27208.460965003003,
       "median": 5269.279217641101,
-      "p25": 1337.790088772254,
+      "p25": 830.0875213505033,
       "p75": 11465.112974916661
     },
     "winnerCounts": {
@@ -3110,43 +3110,6 @@
         }
       },
       {
-        "canonicalModel": "step5",
-        "displayName": "Step 5",
-        "status": "matched",
-        "openCodeGo": {
-          "sourceName": "Step 5",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 15,
-          "averageRequestCost": 0.0062374,
-          "averageRequestsPerMonth": 2404.84817391862,
-          "normalizedRequestsPer10": 2404.84817391862,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.004158266666666666
-        },
-        "commandCode": {
-          "sourceName": "Step 5 Preview",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 20,
-          "averageRequestCost": 0.0037374,
-          "averageRequestsPerMonth": 5351.313747525017,
-          "normalizedRequestsPer10": 4968.722142548762,
-          "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.0020125899
-        },
-        "freeIncluded": {
-          "openCodeGo": false,
-          "commandCode": false
-        },
-        "promoExpires": null,
-        "comparison": {
-          "normalizedDifference": 2563.8739686301424,
-          "advantagePercent": 106.612716612891,
-          "winner": "commandCode"
-        }
-      },
-      {
         "canonicalModel": "claudehaiku55",
         "displayName": "Claude Haiku 5.5",
         "status": "matched",
@@ -3180,6 +3143,43 @@
         "comparison": {
           "normalizedDifference": 14073.679611120215,
           "advantagePercent": 106.3344681729083,
+          "winner": "commandCode"
+        }
+      },
+      {
+        "canonicalModel": "grok47",
+        "displayName": "Grok 4.7",
+        "status": "matched",
+        "openCodeGo": {
+          "sourceName": "Grok 4.7",
+          "variantCount": 2,
+          "unlimited": false,
+          "averageAllowance": 15,
+          "averageRequestCost": 0.041358,
+          "averageRequestsPerMonth": 408.02263165530246,
+          "normalizedRequestsPer10": 408.02263165530246,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.027571999999999992
+        },
+        "commandCode": {
+          "sourceName": "Grok 4.7",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 20,
+          "averageRequestCost": 0.027572,
+          "averageRequestsPerMonth": 725.3735673872044,
+          "normalizedRequestsPer10": 673.5130616408583,
+          "paidMonthly": 10.77,
+          "effectiveRequestCostAtPaidPrice": 0.014847521999999998
+        },
+        "freeIncluded": {
+          "openCodeGo": false,
+          "commandCode": false
+        },
+        "promoExpires": null,
+        "comparison": {
+          "normalizedDifference": 265.4904299855558,
+          "advantagePercent": 65.06757453832662,
           "winner": "commandCode"
         }
       }
