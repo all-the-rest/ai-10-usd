@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T09:04:14.803Z",
+  "generatedAt": "2026-11-30T17:05:03.147Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-11-30T09:01:59.093Z",
+      "fetchedAt": "2026-11-30T17:02:54.885Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-11-30T07:00:49.854Z",
+      "fetchedAt": "2026-11-30T15:02:14.086Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1243,33 +1243,6 @@
       }
     },
     {
-      "canonicalModel": "hungergfree",
-      "displayName": "HungerG Free",
-      "status": "openCodeGoOnly",
-      "openCodeGo": {
-        "sourceName": "HungerG Free",
-        "variantCount": 1,
-        "unlimited": true,
-        "normalizedRequestsPer10": null,
-        "averageRequestsPerMonth": null,
-        "averageAllowance": 0,
-        "averageRequestCost": 0,
-        "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0
-      },
-      "commandCode": null,
-      "freeIncluded": {
-        "openCodeGo": true,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": "openCodeGo"
-      }
-    },
-    {
       "canonicalModel": "hy3",
       "displayName": "Hy3",
       "status": "matched",
@@ -1307,30 +1280,30 @@
       }
     },
     {
-      "canonicalModel": "hy4flashfree",
-      "displayName": "Hy4 flash Free",
+      "canonicalModel": "hy4flash",
+      "displayName": "Hy4 flash",
       "status": "openCodeGoOnly",
       "openCodeGo": {
-        "sourceName": "Hy4 flash Free",
+        "sourceName": "Hy4 flash",
         "variantCount": 1,
-        "unlimited": true,
-        "normalizedRequestsPer10": null,
-        "averageRequestsPerMonth": null,
-        "averageAllowance": 0,
-        "averageRequestCost": 0,
+        "unlimited": false,
+        "averageAllowance": 100,
+        "averageRequestCost": 0.000251522,
+        "averageRequestsPerMonth": 397579.535786134,
+        "normalizedRequestsPer10": 397579.535786134,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0
+        "effectiveRequestCostAtPaidPrice": 0.000025152200000000003
       },
       "commandCode": null,
       "freeIncluded": {
-        "openCodeGo": true,
+        "openCodeGo": false,
         "commandCode": false
       },
       "promoExpires": null,
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": "openCodeGo"
+        "winner": null
       }
     },
     {
@@ -2765,10 +2738,10 @@
     },
     {
       "canonicalModel": "step5",
-      "displayName": "Step 5 Preview",
+      "displayName": "Step 5",
       "status": "matched",
       "openCodeGo": {
-        "sourceName": "Step 5 Preview",
+        "sourceName": "Step 5",
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 15,
@@ -2874,9 +2847,9 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 91,
+    "totalModels": 90,
     "coverage": {
-      "openCodeGo": 31,
+      "openCodeGo": 30,
       "commandCode": 76
     },
     "requestsPer10": {
@@ -3138,10 +3111,10 @@
       },
       {
         "canonicalModel": "step5",
-        "displayName": "Step 5 Preview",
+        "displayName": "Step 5",
         "status": "matched",
         "openCodeGo": {
-          "sourceName": "Step 5 Preview",
+          "sourceName": "Step 5",
           "variantCount": 1,
           "unlimited": false,
           "averageAllowance": 15,
