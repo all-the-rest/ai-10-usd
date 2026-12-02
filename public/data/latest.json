@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T11:29:56.558Z",
+  "generatedAt": "2026-12-02T05:04:36.908Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-01T11:03:34.816Z",
+      "fetchedAt": "2026-12-01T19:05:21.406Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-01T11:05:30.007Z",
+      "fetchedAt": "2026-12-02T05:01:17.588Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -697,6 +697,33 @@
         "normalizedRequestsPer10": 3160.7608482369533,
         "paidMonthly": 10.77,
         "effectiveRequestCostAtPaidPrice": 0.0031637951999999997
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "ergo10",
+      "displayName": "Ergo 1.0",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Ergo 1.0",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.002976,
+        "averageRequestsPerMonth": 6720.430107526882,
+        "normalizedRequestsPer10": 6239.953674583921,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.001602576
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -2847,10 +2874,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 90,
+    "totalModels": 91,
     "coverage": {
       "openCodeGo": 30,
-      "commandCode": 76
+      "commandCode": 77
     },
     "requestsPer10": {
       "openCodeGo": {
