@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T05:04:36.908Z",
+  "generatedAt": "2026-12-02T05:09:50.156Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,7 +227,7 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-01T19:05:21.406Z",
+      "fetchedAt": "2026-12-02T05:07:58.245Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
@@ -255,11 +255,11 @@
   },
   "rows": [
     {
-      "canonicalModel": "beamfree",
-      "displayName": "Beam Free",
+      "canonicalModel": "beamcontributor",
+      "displayName": "Beam Contributor",
       "status": "openCodeGoOnly",
       "openCodeGo": {
-        "sourceName": "Beam Free",
+        "sourceName": "Beam Contributor",
         "variantCount": 1,
         "unlimited": true,
         "normalizedRequestsPer10": null,
@@ -825,12 +825,12 @@
         "sourceName": "Gemini 4 Argon",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 30,
+        "averageAllowance": 15,
         "averageRequestCost": 0.01644,
-        "averageRequestsPerMonth": 1824.8175182481752,
-        "normalizedRequestsPer10": 1824.817518248175,
+        "averageRequestsPerMonth": 912.4087591240876,
+        "normalizedRequestsPer10": 912.4087591240875,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.00548
+        "effectiveRequestCostAtPaidPrice": 0.01096
       },
       "commandCode": null,
       "freeIncluded": {
