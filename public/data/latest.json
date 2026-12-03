@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T15:02:45.884Z",
+  "generatedAt": "2026-12-03T17:07:21.720Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T13:07:19.486Z",
+      "fetchedAt": "2026-12-03T17:05:19.904Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T15:00:49.084Z",
+      "fetchedAt": "2026-12-03T17:03:34.967Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2078,8 +2078,18 @@
     {
       "canonicalModel": "minimaxm4",
       "displayName": "MiniMax M4",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
+      "status": "matched",
+      "openCodeGo": {
+        "sourceName": "MiniMax M4",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.0036422,
+        "averageRequestsPerMonth": 4118.3899840755585,
+        "normalizedRequestsPer10": 4118.3899840755585,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.002428133333333333
+      },
       "commandCode": {
         "sourceName": "MiniMax M4",
         "variantCount": 1,
@@ -2097,9 +2107,9 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
+        "normalizedDifference": 980.2048584816175,
+        "advantagePercent": 23.800680903744983,
+        "winner": "commandCode"
       }
     },
     {
@@ -2937,44 +2947,44 @@
     }
   ],
   "statistics": {
-    "matchedModels": 25,
+    "matchedModels": 26,
     "totalModels": 93,
     "coverage": {
-      "openCodeGo": 31,
+      "openCodeGo": 32,
       "commandCode": 79
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 25,
+        "count": 26,
         "min": 408.02263165530246,
         "max": 282485.8757062147,
-        "mean": 56687.60416957928,
-        "median": 13483.630872121246,
-        "p25": 3848.6011617644044,
-        "p75": 30675.47393607231
+        "mean": 54665.71131629067,
+        "median": 13359.462494884152,
+        "p25": 3916.048367342193,
+        "p75": 30259.00841490259
       },
       "commandCode": {
-        "count": 25,
+        "count": 26,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 35450.28040266172,
-        "median": 13336.758212842393,
-        "p25": 2977.218414012529,
-        "p75": 33229.3899028948
+        "mean": 34282.90788111924,
+        "median": 13021.707201367928,
+        "p25": 3328.3805712434814,
+        "p75": 31862.164910339154
       }
     },
     "normalizedDifference": {
-      "count": 25,
+      "count": 26,
       "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 26123.01455865122,
-      "median": 5159.781151261866,
-      "p25": 572.3702400939092,
-      "p75": 10595.59076284881
+      "mean": 25155.983416337003,
+      "median": 4146.83073691831,
+      "p25": 658.2760005127739,
+      "p75": 10575.711313840067
     },
     "winnerCounts": {
       "openCodeGo": 7,
-      "commandCode": 11,
+      "commandCode": 12,
       "draw": 7
     },
     "biggestDifferences": [
