@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T17:59:44.868Z",
+  "generatedAt": "2026-12-03T13:09:39.187Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-02T17:03:37.625Z",
+      "fetchedAt": "2026-12-03T13:07:19.486Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-02T17:02:45.278Z",
+      "fetchedAt": "2026-12-03T13:01:40.029Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1090,8 +1090,18 @@
     {
       "canonicalModel": "glm54",
       "displayName": "GLM-5.4",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
+      "status": "matched",
+      "openCodeGo": {
+        "sourceName": "GLM-5.4",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.014832799999999998,
+        "averageRequestsPerMonth": 1011.2723154090935,
+        "normalizedRequestsPer10": 1011.2723154090934,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.009888533333333333
+      },
       "commandCode": {
         "sourceName": "GLM-5.4",
         "variantCount": 1,
@@ -1109,9 +1119,9 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
+        "normalizedDifference": 72.30080620844944,
+        "advantagePercent": 7.699999999999985,
+        "winner": "draw"
       }
     },
     {
@@ -2900,45 +2910,45 @@
     }
   ],
   "statistics": {
-    "matchedModels": 24,
+    "matchedModels": 25,
     "totalModels": 92,
     "coverage": {
-      "openCodeGo": 30,
+      "openCodeGo": 31,
       "commandCode": 78
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 24,
+        "count": 25,
         "min": 408.02263165530246,
         "max": 282485.8757062147,
-        "mean": 59007.45133016971,
-        "median": 14274.204709938298,
-        "p25": 4366.0837246317205,
-        "p75": 31824.947603729717
+        "mean": 56687.60416957928,
+        "median": 13483.630872121246,
+        "p25": 3848.6011617644044,
+        "p75": 30675.47393607231
       },
       "commandCode": {
-        "count": 24,
+        "count": 25,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 36888.25160655593,
-        "median": 15915.14854871099,
-        "p25": 4030.704885705386,
-        "p75": 38568.501962416354
+        "mean": 35450.28040266172,
+        "median": 13336.758212842393,
+        "p25": 2977.218414012529,
+        "p75": 33229.3899028948
       }
     },
     "normalizedDifference": {
-      "count": 24,
-      "min": 179.81612983378454,
+      "count": 25,
+      "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 27208.460965003003,
-      "median": 5269.279217641101,
-      "p25": 830.0875213505033,
-      "p75": 11465.112974916661
+      "mean": 26123.01455865122,
+      "median": 5159.781151261866,
+      "p25": 572.3702400939092,
+      "p75": 10595.59076284881
     },
     "winnerCounts": {
       "openCodeGo": 7,
       "commandCode": 11,
-      "draw": 6
+      "draw": 7
     },
     "biggestDifferences": [
       {
