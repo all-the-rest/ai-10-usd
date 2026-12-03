@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T17:07:21.720Z",
+  "generatedAt": "2026-12-03T19:12:05.604Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T17:05:19.904Z",
+      "fetchedAt": "2026-12-03T19:07:25.480Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T17:03:34.967Z",
+      "fetchedAt": "2026-12-03T19:10:13.211Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -254,6 +254,33 @@
     "matching": "OpenCode Go per-model token statistics used for both providers when available, Command Code average message profile as fallback; free models (Command Code 100%-discount deals, OpenCode Go usage=null rows) included as unlimited on the offering side vs the other plan's paid offering — both free → draw; OpenCode Zen free models live in freeModels and are excluded"
   },
   "rows": [
+    {
+      "canonicalModel": "beam10contributor",
+      "displayName": "Beam 1.0 Contributor",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Beam 1.0 Contributor",
+        "variantCount": 1,
+        "unlimited": true,
+        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": null,
+        "averageAllowance": 0,
+        "averageRequestCost": 0,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": true
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": "commandCode"
+      }
+    },
     {
       "canonicalModel": "beamcontributor",
       "displayName": "Beam Contributor",
@@ -1466,6 +1493,33 @@
         "normalizedRequestsPer10": 16221.263221140589,
         "paidMonthly": 10.77,
         "effectiveRequestCostAtPaidPrice": 0.0006164748
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "inkling2small",
+      "displayName": "Inkling 2 Small",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Inkling 2 Small",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.001902,
+        "averageRequestsPerMonth": 10515.247108307045,
+        "normalizedRequestsPer10": 9763.460639096606,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.001024227
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -2875,6 +2929,33 @@
       }
     },
     {
+      "canonicalModel": "subqsavant14",
+      "displayName": "SubQ Savant 1.4",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "SubQ Savant 1.4",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.000661,
+        "averageRequestsPerMonth": 22692.8895612708,
+        "normalizedRequestsPer10": 21070.463845191087,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "tencenthy4",
       "displayName": "Tencent Hy4",
       "status": "commandCodeOnly",
@@ -2948,10 +3029,10 @@
   ],
   "statistics": {
     "matchedModels": 26,
-    "totalModels": 93,
+    "totalModels": 96,
     "coverage": {
       "openCodeGo": 32,
-      "commandCode": 79
+      "commandCode": 82
     },
     "requestsPer10": {
       "openCodeGo": {
