@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T13:09:39.187Z",
+  "generatedAt": "2026-12-03T15:02:45.884Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -234,7 +234,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T13:01:40.029Z",
+      "fetchedAt": "2026-12-03T15:00:49.084Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2076,6 +2076,33 @@
       }
     },
     {
+      "canonicalModel": "minimaxm4",
+      "displayName": "MiniMax M4",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "MiniMax M4",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.0036422,
+        "averageRequestsPerMonth": 5491.186645434078,
+        "normalizedRequestsPer10": 5098.594842557176,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.0019613247
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "mistrallarge4",
       "displayName": "Mistral Large 4",
       "status": "commandCodeOnly",
@@ -2911,10 +2938,10 @@
   ],
   "statistics": {
     "matchedModels": 25,
-    "totalModels": 92,
+    "totalModels": 93,
     "coverage": {
       "openCodeGo": 31,
-      "commandCode": 78
+      "commandCode": 79
     },
     "requestsPer10": {
       "openCodeGo": {
