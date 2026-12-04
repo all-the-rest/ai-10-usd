@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T21:58:49.752Z",
+  "generatedAt": "2026-12-04T05:02:36.658Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -234,7 +234,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-03T20:37:53.745Z",
+      "fetchedAt": "2026-12-04T05:00:38.942Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -764,12 +764,12 @@
       }
     },
     {
-      "canonicalModel": "flint",
-      "displayName": "Flint",
+      "canonicalModel": "flint11",
+      "displayName": "Flint 1.1",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": {
-        "sourceName": "Flint",
+        "sourceName": "Flint 1.1",
         "variantCount": 1,
         "unlimited": true,
         "normalizedRequestsPer10": null,
