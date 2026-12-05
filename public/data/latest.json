@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T02:36:25.942Z",
+  "generatedAt": "2026-12-05T13:06:20.462Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-05T02:34:29.739Z",
+      "fetchedAt": "2026-12-05T05:08:31.792Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-05T02:33:42.230Z",
+      "fetchedAt": "2026-12-05T13:04:17.857Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -3025,14 +3025,41 @@
         "advantagePercent": null,
         "winner": null
       }
+    },
+    {
+      "canonicalModel": "tinselalpha",
+      "displayName": "Tinsel Alpha",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Tinsel Alpha",
+        "variantCount": 1,
+        "unlimited": true,
+        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": null,
+        "averageAllowance": 0,
+        "averageRequestCost": 0,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": true
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": "commandCode"
+      }
     }
   ],
   "statistics": {
     "matchedModels": 26,
-    "totalModels": 96,
+    "totalModels": 97,
     "coverage": {
       "openCodeGo": 32,
-      "commandCode": 82
+      "commandCode": 83
     },
     "requestsPer10": {
       "openCodeGo": {
