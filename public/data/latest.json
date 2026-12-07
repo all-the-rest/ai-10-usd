@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T02:00:12.409Z",
+  "generatedAt": "2026-12-07T05:03:35.845Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,7 +227,7 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-07T01:58:24.416Z",
+      "fetchedAt": "2026-12-07T05:01:12.783Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
@@ -1371,19 +1371,19 @@
       }
     },
     {
-      "canonicalModel": "hy4flash",
-      "displayName": "Hy4 flash",
+      "canonicalModel": "hy4",
+      "displayName": "Hy4",
       "status": "openCodeGoOnly",
       "openCodeGo": {
-        "sourceName": "Hy4 flash",
+        "sourceName": "Hy4",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 100,
-        "averageRequestCost": 0.000251522,
-        "averageRequestsPerMonth": 397579.535786134,
-        "normalizedRequestsPer10": 397579.535786134,
+        "averageAllowance": 60,
+        "averageRequestCost": 0.0031723619999999998,
+        "averageRequestsPerMonth": 18913.352259294497,
+        "normalizedRequestsPer10": 18913.352259294497,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.000025152200000000003
+        "effectiveRequestCostAtPaidPrice": 0.0005287269999999999
       },
       "commandCode": null,
       "freeIncluded": {
@@ -1398,19 +1398,19 @@
       }
     },
     {
-      "canonicalModel": "hy4",
-      "displayName": "Hy4 preview",
+      "canonicalModel": "hy4flash",
+      "displayName": "Hy4 flash",
       "status": "openCodeGoOnly",
       "openCodeGo": {
-        "sourceName": "Hy4 preview",
-        "variantCount": 2,
+        "sourceName": "Hy4 flash",
+        "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 45,
-        "averageRequestCost": 0.0031723619999999998,
-        "averageRequestsPerMonth": 14185.014194470874,
-        "normalizedRequestsPer10": 14185.014194470874,
+        "averageAllowance": 100,
+        "averageRequestCost": 0.000251522,
+        "averageRequestsPerMonth": 397579.535786134,
+        "normalizedRequestsPer10": 397579.535786134,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.0007930904999999998
+        "effectiveRequestCostAtPaidPrice": 0.000025152200000000003
       },
       "commandCode": null,
       "freeIncluded": {
