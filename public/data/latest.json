@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T01:51:55.801Z",
+  "generatedAt": "2026-12-07T02:00:12.409Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-06T01:50:09.551Z",
+      "fetchedAt": "2026-12-07T01:58:24.416Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-06T01:49:30.754Z",
+      "fetchedAt": "2026-12-07T01:57:45.124Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2936,23 +2936,23 @@
       "commandCode": {
         "sourceName": "SubQ Savant 1.4",
         "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 15,
-        "averageRequestCost": 0.000661,
-        "averageRequestsPerMonth": 22692.8895612708,
-        "normalizedRequestsPer10": 21070.463845191087,
+        "unlimited": true,
+        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": null,
+        "averageAllowance": 0,
+        "averageRequestCost": 0,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996
+        "effectiveRequestCostAtPaidPrice": 0
       },
       "freeIncluded": {
         "openCodeGo": false,
-        "commandCode": false
+        "commandCode": true
       },
       "promoExpires": null,
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": null
+        "winner": "commandCode"
       }
     },
     {
