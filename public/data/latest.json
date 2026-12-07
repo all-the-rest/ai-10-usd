@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T11:08:24.325Z",
+  "generatedAt": "2026-12-07T11:10:36.938Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,7 +227,7 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-07T09:09:13.263Z",
+      "fetchedAt": "2026-12-07T11:08:42.789Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
@@ -1331,43 +1331,6 @@
         "normalizedDifference": 265.4904299855558,
         "advantagePercent": 65.06757453832662,
         "winner": "commandCode"
-      }
-    },
-    {
-      "canonicalModel": "hy3",
-      "displayName": "Hy3",
-      "status": "matched",
-      "openCodeGo": {
-        "sourceName": "Hy3",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 60,
-        "averageRequestCost": 0.00195596,
-        "averageRequestsPerMonth": 30675.47393607231,
-        "normalizedRequestsPer10": 30675.47393607231,
-        "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.00032599333333333333
-      },
-      "commandCode": {
-        "sourceName": "Tencent Hy3",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 70,
-        "averageRequestCost": 0.00195596,
-        "averageRequestsPerMonth": 35788.052925417694,
-        "normalizedRequestsPer10": 33229.3899028948,
-        "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00030093841714285715
-      },
-      "freeIncluded": {
-        "openCodeGo": false,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": 2553.9159668224893,
-        "advantagePercent": 8.32559579077686,
-        "winner": "draw"
       }
     },
     {
@@ -2983,6 +2946,33 @@
       }
     },
     {
+      "canonicalModel": "hy3",
+      "displayName": "Tencent Hy3",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Tencent Hy3",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 70,
+        "averageRequestCost": 0.00195596,
+        "averageRequestsPerMonth": 35788.052925417694,
+        "normalizedRequestsPer10": 33229.3899028948,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.00030093841714285715
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "tencenthy4",
       "displayName": "Tencent Hy4",
       "status": "commandCodeOnly",
@@ -3082,45 +3072,45 @@
     }
   ],
   "statistics": {
-    "matchedModels": 26,
+    "matchedModels": 25,
     "totalModels": 98,
     "coverage": {
-      "openCodeGo": 33,
+      "openCodeGo": 32,
       "commandCode": 83
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 26,
+        "count": 25,
         "min": 408.02263165530246,
         "max": 282485.8757062147,
-        "mean": 54665.71131629067,
-        "median": 13359.462494884152,
-        "p25": 3916.048367342193,
-        "p75": 30259.00841490259
+        "mean": 55625.32081149941,
+        "median": 13235.294117647058,
+        "p25": 3848.6011617644044,
+        "p75": 29009.611851393427
       },
       "commandCode": {
-        "count": 26,
+        "count": 25,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 34282.90788111924,
-        "median": 13021.707201367928,
-        "p25": 3328.3805712434814,
-        "p75": 31862.164910339154
+        "mean": 34325.04860024822,
+        "median": 12706.656189893461,
+        "p25": 2977.218414012529,
+        "p75": 27760.489932672208
       }
     },
     "normalizedDifference": {
-      "count": 26,
+      "count": 25,
       "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 25155.983416337003,
-      "median": 4146.83073691831,
-      "p25": 658.2760005127739,
-      "p75": 10575.711313840067
+      "mean": 26060.066114317582,
+      "median": 5159.781151261866,
+      "p25": 572.3702400939092,
+      "p75": 10595.59076284881
     },
     "winnerCounts": {
       "openCodeGo": 7,
       "commandCode": 12,
-      "draw": 7
+      "draw": 6
     },
     "biggestDifferences": [
       {
