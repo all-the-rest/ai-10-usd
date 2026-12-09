@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T04:58:23.564Z",
+  "generatedAt": "2026-12-09T07:08:50.883Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-08T19:09:07.733Z",
+      "fetchedAt": "2026-12-09T07:06:38.885Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-09T04:56:32.555Z",
+      "fetchedAt": "2026-12-09T05:10:14.830Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2240,6 +2240,33 @@
       }
     },
     {
+      "canonicalModel": "museember11free",
+      "displayName": "Muse Ember 1.1 Free",
+      "status": "openCodeGoOnly",
+      "openCodeGo": {
+        "sourceName": "Muse Ember 1.1 Free",
+        "variantCount": 1,
+        "unlimited": true,
+        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": null,
+        "averageAllowance": 0,
+        "averageRequestCost": 0,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0
+      },
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": true,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": "openCodeGo"
+      }
+    },
+    {
       "canonicalModel": "musespark12",
       "displayName": "Muse Spark 1.2",
       "status": "commandCodeOnly",
@@ -3131,9 +3158,9 @@
   ],
   "statistics": {
     "matchedModels": 25,
-    "totalModels": 100,
+    "totalModels": 101,
     "coverage": {
-      "openCodeGo": 32,
+      "openCodeGo": 33,
       "commandCode": 85
     },
     "requestsPer10": {
