@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:11:10.250Z",
+  "generatedAt": "2026-12-09T04:58:23.564Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -234,7 +234,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-08T19:02:22.464Z",
+      "fetchedAt": "2026-12-09T04:56:32.555Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2211,6 +2211,35 @@
       }
     },
     {
+      "canonicalModel": "museember11",
+      "displayName": "Muse Ember 1.1",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Muse Ember 1.1",
+        "variantCount": 1,
+        "unlimited": true,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.0002127,
+        "averageRequestsPerMonth": null,
+        "normalizedRequestsPer10": null,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.00011453894999999999,
+        "paidNormalizedRequestsPer10": 87306.5450661107,
+        "paidAverageRequestsPerMonth": 94029.14903620123
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": true
+      },
+      "promoExpires": "2026-12-15",
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": "commandCode"
+      }
+    },
+    {
       "canonicalModel": "musespark12",
       "displayName": "Muse Spark 1.2",
       "status": "commandCodeOnly",
@@ -2927,18 +2956,20 @@
         "sourceName": "SubQ Savant 1.4",
         "variantCount": 1,
         "unlimited": true,
-        "normalizedRequestsPer10": null,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.000661,
         "averageRequestsPerMonth": null,
-        "averageAllowance": 0,
-        "averageRequestCost": 0,
+        "normalizedRequestsPer10": null,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0
+        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996,
+        "paidNormalizedRequestsPer10": 21070.463845191087,
+        "paidAverageRequestsPerMonth": 22692.8895612708
       },
       "freeIncluded": {
         "openCodeGo": false,
         "commandCode": true
       },
-      "promoExpires": null,
+      "promoExpires": "2026-12-13",
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
@@ -3100,10 +3131,10 @@
   ],
   "statistics": {
     "matchedModels": 25,
-    "totalModels": 99,
+    "totalModels": 100,
     "coverage": {
       "openCodeGo": 32,
-      "commandCode": 84
+      "commandCode": 85
     },
     "requestsPer10": {
       "openCodeGo": {
