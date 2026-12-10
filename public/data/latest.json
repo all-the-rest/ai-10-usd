@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T15:10:44.693Z",
+  "generatedAt": "2026-12-10T05:07:23.483Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-09T15:08:53.423Z",
+      "fetchedAt": "2026-12-09T19:05:40.278Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-09T15:08:29.418Z",
+      "fetchedAt": "2026-12-10T05:05:14.036Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -745,8 +745,8 @@
         "sourceName": "DeepSeek V4.1 Flash Ultrafast",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 20,
-        "averageRequestCost": 0.0058752,
+        "averageAllowance": 10,
+        "averageRequestCost": 0.0029376,
         "averageRequestsPerMonth": 3404.1394335511986,
         "normalizedRequestsPer10": 3160.7608482369533,
         "paidMonthly": 10.77,
