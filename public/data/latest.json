@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T05:12:05.233Z",
+  "generatedAt": "2026-12-12T10:42:29.293Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -65,35 +65,6 @@
           ],
           "allDay": true
         }
-      },
-      "deepseekv41flashfast": {
-        "timezone": "UTC",
-        "peak": {
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "windowsUtc": [
-            [
-              1,
-              4
-            ],
-            [
-              6,
-              10
-            ]
-          ]
-        },
-        "offPeak": {
-          "days": [
-            6,
-            7
-          ],
-          "allDay": true
-        }
       }
     },
     "commandCode": {
@@ -128,36 +99,6 @@
         "effectiveFrom": "2026-08-16T16:00:00Z"
       },
       "deepseekv4pro": {
-        "timezone": "Asia/Shanghai",
-        "peak": {
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "windowsUtc": [
-            [
-              1,
-              4
-            ],
-            [
-              6,
-              10
-            ]
-          ]
-        },
-        "offPeak": {
-          "days": [
-            6,
-            7
-          ],
-          "allDay": true
-        },
-        "effectiveFrom": "2026-08-16T16:00:00Z"
-      },
-      "deepseekv41flashfast": {
         "timezone": "Asia/Shanghai",
         "peak": {
           "days": [
@@ -246,6 +187,36 @@
           "allDay": true
         },
         "effectiveFrom": "2026-08-16T16:00:00Z"
+      },
+      "deepseekv41flashfast": {
+        "timezone": "Asia/Shanghai",
+        "peak": {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "windowsUtc": [
+            [
+              1,
+              4
+            ],
+            [
+              6,
+              10
+            ]
+          ]
+        },
+        "offPeak": {
+          "days": [
+            6,
+            7
+          ],
+          "allDay": true
+        },
+        "effectiveFrom": "2026-08-16T16:00:00Z"
       }
     }
   },
@@ -256,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-12T05:05:29.122Z",
+      "fetchedAt": "2026-12-12T10:40:30.496Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-12T05:09:57.423Z",
+      "fetchedAt": "2026-12-12T10:39:44.535Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -714,18 +685,8 @@
     {
       "canonicalModel": "deepseekv41flashfast (Off-Peak)",
       "displayName": "DeepSeek V4.1 Flash Fast (Off-Peak)",
-      "status": "matched",
-      "openCodeGo": {
-        "sourceName": "DeepSeek V4.1 Flash Fast",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 20,
-        "averageRequestCost": 0.0007344,
-        "averageRequestsPerMonth": 27233.11546840959,
-        "normalizedRequestsPer10": 27233.11546840959,
-        "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.0003672
-      },
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
       "commandCode": {
         "sourceName": "DeepSeek V4.1 Flash Fast",
         "variantCount": 1,
@@ -743,26 +704,16 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 27280.081140738752,
-        "advantagePercent": 100.17245794879268,
-        "winner": "commandCode"
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
       }
     },
     {
       "canonicalModel": "deepseekv41flashfast (Peak)",
       "displayName": "DeepSeek V4.1 Flash Fast (Peak)",
-      "status": "matched",
-      "openCodeGo": {
-        "sourceName": "DeepSeek V4.1 Flash Fast",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 20,
-        "averageRequestCost": 0.0014688,
-        "averageRequestsPerMonth": 13616.557734204795,
-        "normalizedRequestsPer10": 13616.557734204795,
-        "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.0007344
-      },
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
       "commandCode": {
         "sourceName": "DeepSeek V4.1 Flash Fast",
         "variantCount": 1,
@@ -780,9 +731,9 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 13640.040570369376,
-        "advantagePercent": 100.17245794879268,
-        "winner": "commandCode"
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
       }
     },
     {
@@ -3179,44 +3130,44 @@
     }
   ],
   "statistics": {
-    "matchedModels": 27,
+    "matchedModels": 25,
     "totalModels": 100,
     "coverage": {
-      "openCodeGo": 35,
+      "openCodeGo": 33,
       "commandCode": 84
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 27,
+        "count": 25,
         "min": 408.02263165530246,
         "max": 282485.8757062147,
-        "mean": 53285.082889327976,
-        "median": 13483.630872121246,
-        "p25": 4328.48394816486,
-        "p75": 28121.363659901508
+        "mean": 55913.902592369646,
+        "median": 13235.294117647058,
+        "p25": 4118.3899840755585,
+        "p75": 29009.611851393427
       },
       "commandCode": {
-        "count": 27,
+        "count": 25,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 34810.963330367704,
-        "median": 13336.758212842393,
-        "p25": 3679.5427284744337,
-        "p75": 41136.84327091028
+        "mean": 34325.04860024822,
+        "median": 12706.656189893461,
+        "p25": 2977.218414012529,
+        "p75": 27760.489932672208
       }
     },
     "normalizedDifference": {
-      "count": 27,
+      "count": 25,
       "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 25870.058467059847,
-      "median": 6642.174281661951,
-      "p25": 948.0990701254927,
-      "p75": 13856.860090744794
+      "mean": 26302.858275980307,
+      "median": 5378.777284020336,
+      "p25": 915.993281769368,
+      "p75": 10595.59076284881
     },
     "winnerCounts": {
       "openCodeGo": 8,
-      "commandCode": 13,
+      "commandCode": 11,
       "draw": 6
     },
     "biggestDifferences": [
