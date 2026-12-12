@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T05:07:20.974Z",
+  "generatedAt": "2026-12-12T05:12:05.233Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -263,7 +263,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-11T19:09:03.230Z",
+      "fetchedAt": "2026-12-12T05:09:57.423Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
