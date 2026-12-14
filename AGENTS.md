@@ -16,8 +16,9 @@
   `https://cc-pricing.all-the.rest/data/latest.json`); der Generator kombiniert sie in
   `public/data/latest.json`, die statische Svelte-5-Seite liegt unter
   `https://ai-10-usd.all-the.rest`.
-- Updates kommen per `repository_dispatch` (`source-updated`) aus den Tracker-Repos —
-  **kein eigenes Cron**.
+- Updates kommen per `repository_dispatch` (`source-updated`) aus den Tracker-Repos;
+  zusätzlich ein täglicher Safety-Net-Cron (`0 23 * * *` ≈ 01:00 CEST, im Winter
+  Mitternacht CET), falls ein Dispatch verloren geht.
 - Repo (remote): `all-the-rest/ai-10-usd`
 - GitHub Pages Custom Domain: `ai-10-usd.all-the.rest` (CNAME)
 
@@ -42,113 +43,42 @@ pnpm install          # Lockfile versioniert (lockfileVersion 9)
 pnpm generate         # holt beide Tracker → public/data/latest.json
 pnpm test             # Generator-Unit-Tests (node --test)
 pnpm dev              # Dev-Server
-pnpm build            # generate + svelte-check + vite build → dist/
-pnpm smoke            # Smoke-Test auf dist/: Artefakte + Assets + Preview-HTTP (/ und /data/latest.json) — ohne Browser
+pnpm build            # prebuild (OG-Share-Card) + generate + svelte-check + prerender → dist/
+pnpm smoke            # Smoke-Test auf dist/: Artefakte (u. a. CNAME, data/latest.json, robots.txt, sitemap.xml) + Assets + Preview-HTTP (/ , /de/ , /data/latest.json) — ohne Browser
 pnpm preview          # dist/ lokal serven
 pnpm typecheck        # nur svelte-check
+pnpm test:screenshots # Playwright-Screenshots (playwright.screenshots.config.ts)
+pnpm test:contrast    # Playwright-Kontrast-Matrix (playwright.contrast.config.ts)
 ```
 
-## Generator-Regeln (`scripts/build-comparison.mjs`)
+## Referenzen (on demand lesen)
 
-- **Struktur:** `scripts/build-comparison.mjs` ist der schlanke Runner (Fetch,
-  Modell-Map laden, Schreiben). Die gesamte Rechenlogik — Konstanten und pure Funktionen
-  bis zur Pipeline `buildComparison(openCodeData, commandCodeData, modelMap)` — lebt
-  exportiert in `scripts/comparison-core.mjs` (ohne Network/IO → direkt unit-testbar
-  statt Mirror-Tests).
-- **Konstanten:** `COMMAND_CODE_PAID_PRICE = 10.77`. Normalisierung Command Code:
-  `requests × 10 / paidPrice`; OpenCode Go ist bereits $10 → keine Skalierung.
-- **Token-Statistik** (durchschnittliche Anfragen pro Monat je Modell):
-  - OpenCode Go: `requests = monthlyCredit × 1000 / (pattern-basierte Kosten pro Anfrage)`
-    mit dem **pro-Modell-`pattern`** aus dessen `latest.json` (`input`/`cachedRead`/`output`
-    Tokens pro Anfrage; Kosten = 5% Input-Preis + 95% Cached-Write-Preis für Input,
-    Cached-Read-Preis für Cached, Output-Preis für Output). Models ohne `pattern`:
-    Fallback `AVERAGE_MESSAGE_PATTERN = 800/50000/162`.
-  - Command Code: `requests = monthlyAllowance / effectivePricePerMillTokenMess`,
-    Allowance aus `allowances.goat → plan.defaultAllowance → plan.creditsMonthly`, Preise
-    aus `model.pricing` (cached = 0.1 × input); `AVERAGE_MESSAGE_PATTERN` für alle Modelle.
-- **`$10`-normalisierte Requests** je Modell (`normalizedRequestsPer10`) sind die
-  Vergleichsbasis der Tabelle.
-- **Draw-Regel:** relative Differenz < 10% (`DRAW_THRESHOLD_PERCENT = 10`) →
-  `winner: "draw"`. `normalizedDifference` ist **immer positiv**, `advantagePercent`
-  relativ zum schlechteren Plan.
-- **Varianten:** Peak/Off-Peak (DeepSeek V4 Pro/Flash) bleiben **getrennte Zeilen**
-  (`variantKind`/`variantTitle`, `· Off-Peak`/`· Peak`); weitere Varianten werden pro
-  Familie gemittelt (`averageFamilyRequests`), `variantCount` dokumentiert die Zahl der
-  gemittelten Einträge.
-- **Matching:** kanonische Aliase in `data/model-map.json` (inkl. `hy3`/`tencenthy3`);
-  `normalizeName`, `canonicalName` und `displayNameOf` in `scripts/model-map.mjs`
-  (exportiert, unit-getestet). **Pro-Quelle-Überschreibungen** (`sourceAliases`) gewinnen
-  vor den globalen `aliases`. `prettyNames` liefert das Anzeige-Label abweichend vom
-  Quellnamen. Ausgeschlossen: Free-/Deal-Modelle und Goat-unverfügbare CC-Modelle
-  (`ignoredNames`). CC-Modelle ohne OpenCode-Pendant und OpenCode-only-Modelle bleiben
-  als `status: "openCodeGoOnly"`/`"commandCodeOnly"` mit `comparison: null` in den Daten
-  (die UI blendet sie per Default aus).
-- Ausgabe `public/data/latest.json`: `generatedAt`, `sources` (URL + `fetchedAt`),
-  `plans`, `peakWindows` / `peakRules` / `holidayCalendars` (Peak-Angaben, s. u.),
-  `statistics` (`matched`, `winners`, `biggestDifferences` — volle Rows, sortiert nach
-  `advantagePercent` desc), `rows`. Fehlerhafter Fetch eines Trackers → `process.exit(1)`
-  → CI rot.
+| Aufgabe | Zuerst lesen |
+|---|---|
+| Generator-Formeln, Matching, Peak-Datenfluss/-Auswertung, lokale Validierung | `docs/agents/generator-peak.md` |
+| UI-Spalten/Badges/Tooltips, Prerender/Hydration, Head-SEO | `docs/agents/ui-seo.md` |
 
-### Peak-Angaben (`peakWindows` / `peakRules` / `holidayCalendars`)
+## Generator-Regeln (Kurzregeln)
 
-Verbindliche Form laut `peak-spec.md §1`: `peakRules` + `holidayCalendars`; ältere
-Deploys liefern noch `peakHours` (Legacy). `ai-10-usd` ist **dual-tolerant** und bricht
-mit keiner der beiden Formen. Alle Peak-Felder sind **provider-dimensioniert**
-(`{ openCodeGo, commandCode }`) — jede Spalte der Vergleichstabelle zeigt die Zeiten
-**ihres** Anbieters.
+- **Struktur:** `scripts/build-comparison.mjs` = schlanker Runner (Fetch, Map laden, Schreiben); Rechenlogik + Pipeline `buildComparison(...)` exportiert in `scripts/comparison-core.mjs` (ohne Network/IO, direkt unit-testbar — keine Mirror-Tests).
+- **Konstanten/Formeln:** `COMMAND_CODE_PAID_PRICE = 10.77`; für beide Provider `requests = allowance / requestCost` (USD pro Anfrage), mit den jeweiligen Modellpreisen und dem `pattern` der ersten OpenCode-Go-Zeile in der Vergleichsgruppe (`group.openCodeGo[0]?.pattern`); fehlt es dort oder die Go-Gruppe, gilt `AVERAGE_MESSAGE_PATTERN = 800/50000/162` (spätere Go-Zeilen werden nicht durchsucht). Eingabe-Kosten: 5% Input- + 95% Cached-Write-Preis; Cached-Read und Output gemäß Muster. Allowance: OpenCode Go `model.usage`; CC `allowances.goat → plan.defaultAllowance → plan.creditsMonthly`. CC-Normalisierung `requests × 10 / paidPrice`; OpenCode Go ist bereits $10 (keine Skalierung).
+- Vergleichsbasis: `$10`-normalisierte Requests (`normalizedRequestsPer10`). Draw bei relativer Differenz < 10% (`DRAW_THRESHOLD_PERCENT = 10`); `normalizedDifference` kann bei gleichen endlichen Werten 0 oder ohne endlichen Vergleich null sein.
+- **Varianten:** Peak/Off-Peak (DeepSeek V4 Pro/Flash) **getrennte Zeilen** mit Labels `(Peak)`/`(Off-Peak)`; übrige Varianten einer Familie werden arithmetisch gemittelt. `variantCount` zählt die finite/paid Gruppe, wenn sie einen Wert liefert, andernfalls die Free-Gruppe eines unlimited-only Ergebnisses.
+- **Matching:** Aliase in `data/model-map.json` (inkl. `hy3`/`tencenthy3`); `normalizeName`/`canonicalName`/`displayNameOf` in `scripts/model-map.mjs`. `sourceAliases` (pro Quelle) schlagen globale `aliases`; `prettyNames` = Anzeige-Label. Ausgeschlossen sind `ignoredNames` und Goat-unverfügbare CC-Modelle. In-Katalog-Free-Zeilen bleiben enthalten: OpenCode Go ist bei `usage == null` unbegrenzt, Command Code nur bei `deal.free === true` (100%-Deal; gewöhnliche Rabatte bleiben endlich). OpenCode-Zen-`freeModels` liegen separat und erreichen den Vergleich nicht. Nur-ein-Anbieter-Zeilen bleiben als `openCodeGoOnly`/`commandCodeOnly`; ihre numerischen Vergleichsfelder sind null, aber ein unbegrenztes Angebot kann trotzdem als `winner` den anbietenden Provider nennen (UI-Default: ausgeblendet).
+- Ausgabe `public/data/latest.json`: `schemaVersion`, `generatedAt`, `targetMonthlyPrice`, `sources`, `methodology`, Peak-Felder, `rows`, `statistics`, `warnings` — **kein** Top-Level-`plans`. Statistik-Schlüssel u. a. `matchedModels`, `winnerCounts`, `biggestDifferences`; darin stehen unbegrenzte Seiten vor endlichen Prozentdifferenzen, danach absteigend nach Prozent.
 
-- `scripts/normalize.mjs` reicht **alle drei** Felder verbatim durch (`?? null`):
-  `peakHours` (Legacy), `peakRules`, `holidayCalendars`. **Keine** Umrechnung von
-  Legacy-Stunden auf Wochentage (Hausregel: lieber sichtbar „unbekannt“ als falsch).
-- `buildComparison` (`scripts/comparison-core.mjs`) schreibt `peakWindows`
-  (**Legacy-only**, aus `peakHours`), `peakRules` und `holidayCalendars` je Provider;
-  leere Provider-Seite → `null` (`orNull`). Die Einträge werden über
-  `capturePeakForProvider` **umgehängt** auf den Key, den die UI aus `sourceName` bildet
-  (`peakKeyOf(prettyName(model.name))`: lowercase, alle Nicht-Alphanumerika entfernen) —
-  **nicht** verbatim durchgereicht.
-- `PeakRule` / `HolidayCalendar` / `ProviderPeakData<T>` in `src/types.ts` spiegeln die
-  Spec exakt (`days` = ISO-Wochentage 1=Mo…7=So, `windowsUtc`, `timezone` = IANA,
-  `holidays.calendar` → `holidayCalendars`).
-- **Auswertung an einer Stelle:** `src/lib/peak.ts` (`resolvePeak`, `isPeakAt`,
-  `isBeforeEffectiveFrom`, `nextTransition`, `localPeakByWeekday`, `formatLocalScope`/
-  `formatDayScope`/`formatUtcWindows`/`timezoneLabel`). Semantik: Feiertag (in
-  `rule.timezone`) → Off-Peak; sonst Peak, wenn Wochentag ∈ `peak.days` (in
-  `rule.timezone` bewertet) **und** UTC-Stunde ∈ `windowsUtc`; vor `effectiveFrom` kein
-  Peak. **Kein 调休/`isWorkday`** (ein Ausgleichs-Samstag bleibt Off-Peak). Die
-  Auswertung ist mit `ocgo-price-tracker`/`cc-price-tracker` identisch gehalten.
-- `src/PeakCell.svelte` sitzt **in** der Provider-Zelle (keine eigene Spalte): Chip
-  „jetzt Peak“/„now peak“ **nur** bei aktivem Peak; Countdown bis zum nächsten Wechsel;
-  Lookup über `resolvePeak(data, provider, sourceName)` (Provider + `sourceName`), sodass
-  jede Zelle die Zeiten **ihres** Anbieters zeigt.
-  - Das prerenderte HTML zeigt die UTC/Provider-Zeile; nach der Hydration ersetzt
-    `Intl…timeZone` sie durch die **lokalen** Fenster. Lokale Fenster aus
-    `localPeakByWeekday` **ableiten** (jede lokale Stunde über `isPeakAt` bewerten),
-    **nicht** per Offset addieren. Der Tooltip nennt nach der Hydration **beide** Zeilen
-    (lokal + UTC/Provider-Referenz).
-  - `formatLocalScope` fasst gleichbleibende Intervalle über aufeinanderfolgende Tage
-    zusammen (`Mo–Fr 03:00–06:00 + 08:00–12:00`) und schreibt bei täglich identischem
-    Muster `täglich 00:00–02:00 + 18:00–24:00` — **mit** Fenstern (nie das nackte Wort).
-- **Zeilen-Dimmung analog zum OpenCode-Go-Projekt:** `src/App.svelte`
-  `rowTierInactive(row)` + `rowClass` hängen `opacity-50` an die **ganze `<tr>`** —
-  dieselbe Logik wie `isTierActive` in `ocgo-price-tracker` (`PeakIndicator.tsx`). Eine
-  „Peak“-Zeile ist wirksam, wenn gerade Peak ist, eine „Off-Peak“-Zeile, wenn gerade
-  **kein** Peak ist; die jeweils **inaktive** Stufe wird heruntergestuft. Die Stufe kommt
-  aus dem `displayName`-Suffix; Basis-Zeilen ohne Suffix und Zeilen ganz ohne Regel
-  werden nie gedimmt. Bei mehreren Providern gilt die Zeile als wirksam, sobald **ein**
-  Provider dieser Stufe wirkt.
-- **Hydration-sichere Uhr:** `src/lib/clock.svelte.ts` startet mit dem Build-Stempel
-  (`src/lib/buildInfo.ts` → `__BUILD_TIME_ISO__`, per Vite-`define`) und schaltet erst in
-  `onMount` (`startPeakClock`) auf `Date.now()` — Server- und erster Client-Render sind
-  zeichengleich. `__setPeakNow` ist der Test-Hook.
-- `src/lib/share.ts`: die Share-Card zeigt **nur** die UTC-Fensterzeile (Portrait-Badge +
-  Constraints), **keinen** Wochentags-/Feiertags-Scope. `peakWindowsOf` ist
-  provider-dimensioniert, aggregiert über beide Provider (erste nicht-leere Menge
-  gewinnt) und liest das Fenster aus `peakWindows` (Legacy `peakHours`) **oder**
-  `peakRules[..].peak.windowsUtc` (neue Form).
-- **Lokale Validierung:** `scripts/build-comparison.mjs` liest die Quellen per
-  `OPEN_CODE_URL` / `COMMAND_CODE_URL` (Default: die Live-URLs). Für den Bau gegen die
-  neuen `peakRules` aus den lokalen Dev-Servern:
-  `OPEN_CODE_URL=http://localhost:5173/data/latest.json COMMAND_CODE_URL=http://localhost:5174/data/latest.json pnpm build`.
+### Peak-Angaben (Kurzregeln, Details in `docs/agents/generator-peak.md`)
+
+Vertrag laut `src/types.ts` (`PeakRule`, `HolidayCalendar`, `ComparisonData`); Producer-Schema und Tests stehen im [OCGO-Scraper](https://github.com/all-the-rest/ocgo-price-tracker/blob/main/scripts/scrape.mjs) und den [OCGO-Scraper-Tests](https://github.com/all-the-rest/ocgo-price-tracker/blob/main/tests/scrape.test.mjs). Die Tracker haben gemeinsame Peak-Felder, aber eigenständige Validierung. Ältere Deploys liefern noch `peakHours` (Legacy). **Dual-tolerant** — mit keiner Form brechen. Alle Peak-Felder **provider-dimensioniert** (`{openCodeGo, commandCode}`); jede Spalte zeigt die Zeiten **ihres** Anbieters.
+
+- `scripts/normalize.mjs` reicht alle drei Felder verbatim durch (`?? null`); **keine** Umrechnung Legacy-Stunden → Wochentage (lieber sichtbar „unbekannt“ als falsch).
+- `buildComparison` schreibt je Provider `peakWindows` (**Legacy-only** aus `peakHours`), `peakRules` und `holidayCalendars`; nur die re-keyed `peakWindows`-/`peakRules`-Maps werden über `capturePeakForProvider` auf den UI-Key aus `sourceName` (`peakKeyOf(prettyName(...))`) **umgehängt**. Leere Ergebnis-Maps für Fenster/Regeln werden `null`. `holidayCalendars` werden je Provider unverändert durchgereicht: fehlend/null wird `null`, eine gelieferte leere Map `{}` bleibt `{}`.
+- Typen `PeakRule`/`HolidayCalendar`/`ProviderPeakData<T>` (`src/types.ts`) beschreiben die Consumer-Form (ISO-Tage 1=Mo…7=So, `windowsUtc`, IANA-`timezone`), nicht die identischen Producer-Validierungen aller Tracker. OCGO leitet `timezone` aus `utc_days` ab; DeepSeek-Regeln im aktuellen OCGO-Snapshot verwenden `UTC`. **Lokale Validierung** gegen Dev-Server per `OPEN_CODE_URL`/`COMMAND_CODE_URL` (Details: Referenz).
+- **Auswertung an einer Stelle:** `src/lib/peak.ts` (`resolvePeak`, `isPeakAt`, `nextTransition`, `localPeakByWeekday`, `formatLocalScope` u. a.). Feiertag (in `rule.timezone`) → Off-Peak; sonst Peak nur bei Wochentag ∈ `peak.days` (in `rule.timezone`) **und** UTC-Stunde ∈ `windowsUtc`; vor `effectiveFrom` kein Peak. **Kein 调休/`isWorkday`** (Ausgleichs-Samstag bleibt Off-Peak). Identisch zu `ocgo-price-tracker`/`cc-price-tracker` gehalten.
+- `src/PeakCell.svelte` **in** der Provider-Zelle (keine eigene Spalte): Peak-Chip **nur** bei aktivem Peak, Countdown, Lookup `resolvePeak(data, provider, sourceName)`. Prerender = UTC/Provider-Zeile; nach Hydration lokale Fenster aus `localPeakByWeekday` **ableiten** (jede Stunde via `isPeakAt`, nie Offset addieren), Tooltip nennt dann **beide** Zeilen. `formatLocalScope` fasst gleiche Tage zusammen, bei täglich identischem Muster **mit Fenstern** schreiben (nie das nackte Wort).
+- **Zeilen-Dimmung:** `src/App.svelte` (`rowTierInactive`/`rowClass`) hängt `opacity-50` an die **ganze `<tr>`** (analog `isTierActive` in ocgo): „Peak“-Zeile wirksam bei Peak, „Off-Peak“-Zeile bei Nicht-Peak, jeweils inaktive Stufe gedimmt; Stufe aus `displayName`-Suffix; Basis-Zeilen ohne Suffix/Regel nie dimmen; bei mehreren Providern wirksam, sobald **ein** Provider wirkt.
+- **Hydration-sichere Uhr:** `src/lib/clock.svelte.ts` startet mit Build-Stempel (`src/lib/buildInfo.ts` → `__BUILD_TIME_ISO__`), erst in `onMount` auf `Date.now()`; `__setPeakNow` = Test-Hook.
+- `src/lib/share.ts`: Share-Card zeigt **nur** UTC-Fensterzeile, **keinen** Wochentags-/Feiertags-Scope; `peakWindowsOf` aggregiert über beide Provider (erste nicht-leere Menge) aus Legacy-`peakWindows` **oder** `peakRules[..].peak.windowsUtc`.
 
 ## UI-Regeln (daisyUI 5 / Tailwind 4)
 
@@ -164,14 +94,7 @@ mit keiner der beiden Formen. Alle Peak-Felder sind **provider-dimensioniert**
   Winner-Badge in der Tabelle ebenfalls `min-w-28 justify-center`.
 - **Defaults:** `matchedOnly = true` („Both plans only“) und Sortierung
   `maxRequests desc` (hohes Anfragevolumen = günstige Modelle oben).
-- **Spalten:** Modell (Name + `big gap`-Badge), OpenCode Go /$10 (fett + grün wenn
-  Sieger, Sub-Caption `$Nutzung usage`), Command Code /$10 (fett + info wenn Sieger,
-  Sub-Captions `$Allowance allowance` — **kein doppeltes `$`**, `money()` formatiert
-  bereits mit Währung — und `≈ {raw} unbereinigt` (`averageRequestsPerMonth`, roher Wert
-  vor der $10-Normalisierung)), Difference (Inline-Segment-Bar Go/CC + `+Anzahl (Pct)`,
-  immer positiv), Max / $10 (`max(go, cc)`, sortierbar), Better value (Winner-Badge).
-  Fehlende Werte: `-`. Sortieren ausschließlich über Spalten-Header-Buttons (keine
-  Sortier-Zeile).
+- **Spalten:** Modell (Name + `big gap`-Badge), OpenCode Go /$10 (fett + grün wenn Sieger, Sub-Caption `$Nutzung usage`), Command Code /$10 (fett + info wenn Sieger; Sub-Captions `$Allowance allowance` — **kein doppeltes `$`**, `money()` formatiert schon mit Währung — und `≈ {raw} unbereinigt` = roher `averageRequestsPerMonth` vor $10-Normalisierung), Difference (Segment-Bar Go/CC + absolute `+Anzahl (Pct)`-Differenz bei endlichen Vergleichen; Gleichstand 0, unbegrenztes Angebot `∞`, unmatched endliche Zeile `-`), Max / $10 (`max(go, cc)`, sortierbar), Better value (Winner-Badge). Fehlende Werte `-`; sortieren nur über Spalten-Header-Buttons (keine Sortier-Zeile). Spalten-Details: `docs/agents/ui-seo.md`.
 - **Tooltips sind Toggle-only:** Interaktive Tooltips (z. B. `UnadjustedCaption.svelte`
   für „≈ … unbereinigt“) öffnen/schließen ausschließlich per Klick/Tap
   (`.tooltip-open`-State) — **nie via `:hover`/`:focus-visible`**. Umsetzung: Klasse
@@ -182,70 +105,40 @@ mit keiner der beiden Formen. Alle Peak-Felder sind **provider-dimensioniert**
 - **Header-Links** zu den Trackern: „OpenCode Go [price tracker] ↗“ /
   „Command Code [price tracker] ↗“ — die Links müssen als Preis-Tracker-Seiten erkennbar
   sein.
-- **Abschnitte:** Stats (Cards + Legende darunter, inkl. „Big gap ≥ 35%“) → Preistabelle
-  → Plan prices → Statistik-Cards „Biggest relative differences“ (Sortierung nach %,
-  Zeilen zeigen `+Anzahl · Pct`) und „Biggest absolute differences“ (Sortierung nach
-  `normalizedDifference`, gleiche Badge-Darstellung) — beide mit Legende +
-  Winner-Badge-Darstellung. **Kein** Outliers-Abschnitt in der UI.
-- **Query-Params:** `sort=…`, `dir=…`, `match=1`, `q=…` werden beim Laden gelesen und
-  via `history.replaceState` geschrieben.
+- **Abschnitte:** Stats (Cards + Legende inkl. „Big gap ≥ 35%“) → Preistabelle → Plan prices → „Biggest relative differences“ (nach %, `+Anzahl · Pct`) + „Biggest absolute differences“ (nach `normalizedDifference`) — beide mit Legende + Winner-Badge. **Kein** Outliers-Abschnitt in der UI.
+- **Query-Params:** `sort=…`, `dir=…`, `match=0`, `q=…` werden gelesen/geschrieben.
+  `match=0` zeigt auch unmatched rows; im Default matched-only-Zustand wird der
+  Parameter entfernt. `match=1` wird weder gelesen noch geschrieben.
 
 ## CI/CD (`.github/workflows/pages.yml`)
 
-- Trigger: `push` auf `main`, `workflow_dispatch`, `repository_dispatch` Typ
-  `source-updated`.
-- Pipeline: install (`--frozen-lockfile`) → `pnpm test` → `pnpm build` (generiert
-  `public/data/latest.json`) → `pnpm smoke` (bricht rot ab, bevor kaputte Bundles auf
-  Pages landen) → Commit-Step: **nur bei semantischer Änderung**
-  (`scripts/has-semantic-change.mjs` vergleicht gegen `HEAD`, ignoriert den volatilen
-  `generatedAt`-Stempel) → `upload-pages-artifact` (dist) + `upload-artifact` (Zip) →
-  `deploy-pages`.
-- Die **Tracker-Repos** feuern den Dispatch nach dem Deploy **nur wenn ihre Daten
-  geändert wurden** (`needs.build.outputs.changed == 'true'`) mit Secret
-  `AI10USD_DISPATCH_TOKEN` (PAT, cross-repo nötig — `GITHUB_TOKEN` reicht nicht). Fehlt
-  das Secret → Step wird übersprungen.
+- Trigger (`pages.yml`): `push`/`pull_request` auf `main`, `workflow_dispatch`,
+  `repository_dispatch` Typ `source-updated`, dazu Safety-Net-Cron `0 23 * * *`
+  (≈01:00 CEST). PR-Läufe bauen/testen nur (eigene Concurrency-Gruppe) — Commit,
+  Pages-Upload und Deploy sind per `if: event != pull_request` gesperrt.
+- Pipeline: install (`--frozen-lockfile`) → `pnpm test` (**nur** bei `push`/`pull_request`)
+  → `pnpm build` (generiert `public/data/latest.json`) → `pnpm smoke` (bricht rot ab,
+  bevor kaputte Bundles auf Pages landen) → Commit **nur bei semantischer Änderung**
+  (`scripts/has-semantic-change.mjs` gegen `HEAD`, ignoriert volatilen
+  `generatedAt`-Stempel; Push mit Rebase-Retry bei parallelen Dispatch-Läufen) →
+  `upload-pages-artifact` (dist, nicht auf PR) + `upload-artifact` (dist-Zip) →
+  `deploy-pages` (nicht auf PR).
+- Die **Tracker-Repos** feuern den Dispatch erst, wenn Pages die neuen Daten serviert
+  und **nur wenn ihre Daten geändert wurden** (`needs.build.outputs.changed == 'true'`),
+  mit Secret `AI10USD_DISPATCH_TOKEN` (PAT, cross-repo nötig — `GITHUB_TOKEN` reicht
+  nicht; ≠2xx → rot). Fehlt das Secret → Step wird übersprungen (grün).
+- Daneben: `agent-gates.yml` (push/PR auf `main`, ratchet) und `automerge.yml`
+  (`pull_request_target`, nur Actor `dependabot[bot]`, kein Checkout/keine Ausführung
+  von PR-Code; wartet auf grüne `pages.yml`-Checks).
 
-## SEO / Prerender & Sprachen
+## SEO / Prerender & Sprachen (Kurzregeln, Details in `docs/agents/ui-seo.md`)
 
-- **Statisches Pre-Rendering:** `pnpm build` läuft `pnpm generate` → `svelte-check` →
-  `node scripts/prerender.mjs`. Dieser baut per Vite JS API zuerst das SSR-Bundle
-  (`src/ssr-entry.ts` → `.ssr-build/`, gitignored; `render` aus `svelte/server`), rendert
-  `App.svelte` **in beiden Sprachen**, baut dann den Client und injiziert das Markup in
-  die leeren `#app`-Divs. `pnpm generate` braucht Netz; der Prerender selbst liest nur
-  `public/data/latest.json`.
-- **Zwei Sprach-Subrouten:** `dist/index.html` (Englisch, Default `/`) und
-  `dist/de/index.html` (Deutsch `/de/`, `<html lang="de">`). `base: "/"` (absolute
-  `/assets/…`) — sonst brechen die Assets unter `/de/`.
-- **Eingebettete Daten:** der Client liest die Vergleichsdaten synchron aus
-  `<script type="application/json" id="__COMPARISON__">` (`src/lib/data.ts`,
-  `readEmbeddedComparison`); `fetch('/data/latest.json')` ist nur Fallback (Dev).
-  **Achtung Named-Element-Global:** ein Element mit `id="__COMPARISON__"` erzeugt
-  automatisch `window.__COMPARISON__` (DOM-Element) — der Global wird per Shape-Guard
-  (`Array.isArray(rows)`) geprüft, nie blind vertraut.
-- **Hydration:** `src/main.ts` ruft `hydrate(...)` (Fallback `mount`); `initialLang`
-  synchron aus dem Pfadpräfix (`/de…` → de, sonst en), `initialData` aus dem
-  eingebetteten JSON. Erster Client-Render = Prerender-Output.
-- **Hydration-Defaults:** Sprache/Theme starten deterministisch (Pfad-Sprache + hell).
-  localStorage/`navigator`/System-Theme sowie `?lang=`/`?theme=` werden erst **nach** der
-  Hydration in `onMount` angewandt; `?lang=de|en` bleibt Alias und die URL wird danach per
-  `replaceState` auf die Pfadform normalisiert.
-- **Sprach-Priorität (erst nach Hydration, kein SSR-Redirect):** `?lang=` > Pfad (`/de/`
-  wird nie überschrieben) > auf `/`: gespeicherte Wahl, sonst `navigator.language` (beginnt
-  mit `de` → `/de/`) > Englisch. Umstellung per `replaceState`; der komplette Query-String
-  (ohne `lang`) **und der Hash** bleiben beim Sprachwechsel erhalten (auch
-  `share`/`slang`/`sort`). Crawler sehen auf `/` immer Englisch.
-- **hreflang/Canonical:** `en` → `/`, `de` → `/de/`, `x-default` → präfixlose URL;
-  Canonical je Datei auf die eigene Sprach-URL (`/` bzw. `/de/`).
-- **Head-SEO (je Datei):** Title/Description/Canonical/`og:locale` in der jeweiligen
-  Sprache, `hreflang` en/de/x-default, RSS-Autodiscovery (`releases.atom`), JSON-LD
-  (`WebSite` + `ItemList` der Top-Modelle + `FAQPage` aus `FAQ[lang]` in `src/i18n.ts`).
-  `scripts/prerender.mjs` schreibt außerdem `dist/robots.txt` + `dist/sitemap.xml`
-  (beide URLs). Die sichtbare FAQ (`<details>`) und das „Fazit“-Element kommen aus
-  `App.svelte`/`i18n.ts` und liegen damit ebenfalls im SSR-Output.
-- **Tests:** `tests/seo.test.mjs` prüft `dist/` (skip ohne Build: `#app`-Markup, `<h1>`,
-  Modellnamen, JSON-LD, Sprachdateien, robots/sitemap). `scripts/smoke.mjs` prüft nach dem
-  Build per HTTP `/`, `/de/`, `robots.txt`, `sitemap.xml`, `<h1>`, JSON-LD und einen
-  vorgerenderten Modellnamen.
+- **Pre-Rendering:** `pnpm build` = `generate` → `svelte-check` → `node scripts/prerender.mjs` (SSR-Bundle `src/ssr-entry.ts` → `.ssr-build/`, rendert beide Sprachen, injiziert in `#app`). `generate` braucht Netz; der Prerender liest nur `public/data/latest.json`.
+- **Subrouten:** `dist/index.html` (en, Default `/`) + `dist/de/index.html` (de, `/de/`); `base: "/"` (absolute Assets, sonst brechen sie unter `/de/`).
+- **Eingebettete Daten:** Client liest synchron aus `#__COMPARISON__` (`src/lib/data.ts`); `fetch('/data/latest.json')` ist Fallback auf jeder Seite, wenn keine nutzbaren eingebetteten Daten vorliegen (nicht nur im Dev-Server). Das Element erzeugt `window.__COMPARISON__` als DOM-Element — per Shape-Guard (`Array.isArray(rows)`) prüfen, nie blind vertrauen.
+- **Hydration:** `hydrate()` (Fallback `mount`); Erster Client-Render = Prerender. Sprache/Theme starten deterministisch (Pfad-Sprache + hell); localStorage/`navigator`/`?lang=`/`?theme=` erst **nach** der Hydration in `onMount`, danach URL per `replaceState` auf Pfadform (`?lang=` bleibt Alias).
+- **Sprach-Priorität (nie SSR-Redirect):** `?lang=` > Pfad (`/de/` nie überschreiben) > auf `/`: gespeicherte Wahl → `navigator.language` (`de` → `/de/`) → Englisch. Query (ohne `lang`) + Hash bleiben beim Wechsel erhalten (auch `share`/`slang`/`sort`); Crawler sehen auf `/` immer Englisch.
+- **SEO je Datei:** Title/Description/Canonical/`og:locale`, hreflang en/de/x-default (`en→/`, `de→/de/`), RSS `releases.atom`, JSON-LD (`WebSite` + `ItemList` + `FAQPage` aus `FAQ[lang]`); `prerender.mjs` schreibt `robots.txt` + `sitemap.xml`. FAQ/Fazit liegen im SSR-Output. Tests: `tests/seo.test.mjs` (skip ohne `dist/`) + `scripts/smoke.mjs`.
 
 ## Schwester-Projekte (Git-Remotes)
 
@@ -284,6 +177,8 @@ git log --oneline origin/main..ocgo-price-tracker/main --no-decorate | head
   `peakHours → peakWindows`; `tests/share.test.mjs` `src/lib/share.ts` direkt
   (Node-Type-Stripping → explizite `.ts`-Specifier in `share.ts`). Die Legacy-Fixtures
   bleiben unverändert und beweisen die Dual-Toleranz.
+- Weitere `pnpm test`-Suites: `tests/normalize.test.mjs`, `tests/anchors.test.mjs`,
+  `tests/sort.test.mjs`, `tests/og.test.mjs`, `tests/seo.test.mjs` (gegen `dist/`, skip ohne Build).
 - **Screenshot-Tests sind permanent:** neue UI-Features (insb. Share-Cards) bekommen
   Playwright-Tests in `tests/screenshots/` (Suite `playwright.screenshots.config.ts`,
   `pnpm test:screenshots`) — alle Size-Varianten + Mobile + beide Sprachen (de/en). Keine

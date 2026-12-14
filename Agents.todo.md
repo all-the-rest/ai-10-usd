@@ -21,16 +21,20 @@ Offene Punkte / Blockaden aus Dependency- und Migrations-Arbeiten.
   in CI nach dem Smoke-Step. Browser via Container-Image oder `playwright install`.
 
 ## Peak-Datenform `peakRules` / `holidayCalendars` (2026-10-02)
-Spec: `peak-spec.md §1`/`§5` (Single Source of Truth für `ocgo-price-tracker`,
-`cc-price-tracker`, `ai-10-usd`, `provider-plans`). `ai-10-usd` ist der Consumer.
+Vertrag: `src/types.ts` (`PeakRule`, `HolidayCalendar`, `ComparisonData`).
+Producer-Schema und Tests: [OCGO-Scraper](https://github.com/all-the-rest/ocgo-price-tracker/blob/main/scripts/scrape.mjs),
+[OCGO-Scraper-Tests](https://github.com/all-the-rest/ocgo-price-tracker/blob/main/tests/scrape.test.mjs).
+`ai-10-usd` ist der Consumer.
 - [x] **Provider-Dimension:** `peakRules`/`peakWindows`/`holidayCalendars` sind im
   Ausgabe-JSON `{ openCodeGo, commandCode }` — jede Spalte zeigt die Zeiten ihres
-  Anbieters. `buildComparison` re-keyt über `capturePeakForProvider` auf den
-  UI-Key (`peakKeyOf(prettyName(name))`); leere Seite → `null`.
+  Anbieters. `buildComparison` re-keyt nur Peak-Regeln und Legacy-Fenster über
+  `capturePeakForProvider` auf den UI-Key (`peakKeyOf(prettyName(name))`);
+  `holidayCalendars` werden je Provider unverändert durchgereicht.
 - [x] **Dual-Toleranz:** `scripts/normalize.mjs` reicht `peakHours` (Legacy),
   `peakRules` und `holidayCalendars` verbatim durch (`?? null`). **Keine**
   Umrechnung von Legacy-Fenstern auf Wochentage (wäre geraten).
-- [x] `src/types.ts`: `PeakRule`/`HolidayCalendar` exakt nach Spec §1,
+- [x] `src/types.ts`: `PeakRule`/`HolidayCalendar` passend zum Producer-Schema
+  im [OCGO-Scraper](https://github.com/all-the-rest/ocgo-price-tracker/blob/main/scripts/scrape.mjs),
   `ProviderPeakData<T>` für die beiden Provider-Dimensionen; `peakWindows`
   (`@deprecated`) bleibt für ältere Deploys.
 - [x] **Auswertung an einer Stelle** (`src/lib/peak.ts`): `resolvePeak`,
