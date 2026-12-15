@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T19:04:40.864Z",
+  "generatedAt": "2026-12-15T05:10:45.492Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-14T19:02:34.405Z",
+      "fetchedAt": "2026-12-15T05:06:06.413Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-14T19:00:27.012Z",
+      "fetchedAt": "2026-12-15T05:08:30.344Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -725,12 +725,12 @@
         "sourceName": "DeepSeek V4.1 Flash Fast",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 60,
+        "averageAllowance": 45,
         "averageRequestCost": 0.0010219600000000001,
-        "averageRequestsPerMonth": 58710.712748052756,
-        "normalizedRequestsPer10": 54513.19660914834,
+        "averageRequestsPerMonth": 44033.03456103957,
+        "normalizedRequestsPer10": 40884.897456861254,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00018344182
+        "effectiveRequestCostAtPaidPrice": 0.00024458909333333333
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -752,12 +752,12 @@
         "sourceName": "DeepSeek V4.1 Flash Fast",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 60,
+        "averageAllowance": 45,
         "averageRequestCost": 0.0020439200000000003,
-        "averageRequestsPerMonth": 29355.356374026378,
-        "normalizedRequestsPer10": 27256.59830457417,
+        "averageRequestsPerMonth": 22016.517280519784,
+        "normalizedRequestsPer10": 20442.448728430627,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00036688364
+        "effectiveRequestCostAtPaidPrice": 0.0004891781866666667
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -2653,12 +2653,12 @@
         "sourceName": "Qwen 3.8 27B",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 70,
+        "averageAllowance": 15,
         "averageRequestCost": 0.002806,
-        "averageRequestsPerMonth": 24946.543121881685,
-        "normalizedRequestsPer10": 23162.992685126912,
+        "averageRequestsPerMonth": 5345.687811831789,
+        "normalizedRequestsPer10": 4963.498432527195,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.0004317231428571428
+        "effectiveRequestCostAtPaidPrice": 0.0020147079999999996
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -3015,24 +3015,26 @@
       "openCodeGo": null,
       "commandCode": {
         "sourceName": "SubQ Savant 1.4",
-        "variantCount": 2,
-        "unlimited": false,
-        "averageAllowance": 17.5,
+        "variantCount": 1,
+        "unlimited": true,
+        "averageAllowance": 15,
         "averageRequestCost": 0.000661,
-        "averageRequestsPerMonth": 26475.0378214826,
-        "normalizedRequestsPer10": 24582.2078193896,
+        "averageRequestsPerMonth": null,
+        "normalizedRequestsPer10": null,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00041527324999999994
+        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996,
+        "paidNormalizedRequestsPer10": 21070.463845191087,
+        "paidAverageRequestsPerMonth": 22692.8895612708
       },
       "freeIncluded": {
         "openCodeGo": false,
-        "commandCode": false
+        "commandCode": true
       },
-      "promoExpires": null,
+      "promoExpires": "2026-12-17",
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": null
+        "winner": "commandCode"
       }
     },
     {
