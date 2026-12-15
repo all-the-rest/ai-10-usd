@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T16:23:44.334Z",
+  "generatedAt": "2026-12-15T17:09:42.330Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -227,14 +227,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-15T15:13:58.836Z",
+      "fetchedAt": "2026-12-15T17:03:05.660Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-15T15:09:12.826Z",
+      "fetchedAt": "2026-12-15T17:07:09.047Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -392,7 +392,7 @@
         "openCodeGo": false,
         "commandCode": true
       },
-      "promoExpires": null,
+      "promoExpires": "2026-12-22",
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
@@ -1798,12 +1798,12 @@
         "sourceName": "Kimi K3.1 Pro",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 20,
+        "averageAllowance": 50,
         "averageRequestCost": 0.01322,
-        "averageRequestsPerMonth": 1512.85930408472,
-        "normalizedRequestsPer10": 1404.6975896794058,
+        "averageRequestsPerMonth": 3782.1482602118,
+        "normalizedRequestsPer10": 3511.7439741985145,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.0071189700000000005
+        "effectiveRequestCostAtPaidPrice": 0.0028475880000000003
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -1811,8 +1811,8 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 3133.8803225747542,
-        "advantagePercent": 223.1,
+        "normalizedDifference": 1026.8339380556454,
+        "advantagePercent": 29.239999999999995,
         "winner": "openCodeGo"
       }
     },
@@ -2252,25 +2252,23 @@
       "commandCode": {
         "sourceName": "Muse Ember 1.1",
         "variantCount": 1,
-        "unlimited": true,
+        "unlimited": false,
         "averageAllowance": 20,
         "averageRequestCost": 0.0002127,
-        "averageRequestsPerMonth": null,
-        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": 94029.14903620123,
+        "normalizedRequestsPer10": 87306.5450661107,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00011453894999999999,
-        "paidNormalizedRequestsPer10": 87306.5450661107,
-        "paidAverageRequestsPerMonth": 94029.14903620123
+        "effectiveRequestCostAtPaidPrice": 0.00011453894999999999
       },
       "freeIncluded": {
         "openCodeGo": false,
-        "commandCode": true
+        "commandCode": false
       },
-      "promoExpires": "2026-12-15",
+      "promoExpires": null,
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": "commandCode"
+        "winner": null
       }
     },
     {
@@ -3184,9 +3182,9 @@
         "count": 23,
         "min": 673.5130616408583,
         "max": 87429.85939530011,
-        "mean": 20818.909270337866,
+        "mean": 20910.519982708265,
         "median": 9529.188887067545,
-        "p25": 2656.246413719151,
+        "p25": 3244.481194105522,
         "p75": 27308.973728767272
       }
     },
@@ -3194,7 +3192,7 @@
       "count": 23,
       "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 27320.262028773843,
+      "mean": 27228.65131640344,
       "median": 5159.781151261866,
       "p25": 656.031229376109,
       "p75": 10555.831864831325
@@ -3276,43 +3274,6 @@
         "comparison": {
           "normalizedDifference": 195056.0163109146,
           "advantagePercent": 223.10000000000002,
-          "winner": "openCodeGo"
-        }
-      },
-      {
-        "canonicalModel": "kimik31pro",
-        "displayName": "Kimi K3.1 Pro",
-        "status": "matched",
-        "openCodeGo": {
-          "sourceName": "Kimi K3.1 Pro",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 60,
-          "averageRequestCost": 0.01322,
-          "averageRequestsPerMonth": 4538.57791225416,
-          "normalizedRequestsPer10": 4538.57791225416,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.0022033333333333336
-        },
-        "commandCode": {
-          "sourceName": "Kimi K3.1 Pro",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 20,
-          "averageRequestCost": 0.01322,
-          "averageRequestsPerMonth": 1512.85930408472,
-          "normalizedRequestsPer10": 1404.6975896794058,
-          "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.0071189700000000005
-        },
-        "freeIncluded": {
-          "openCodeGo": false,
-          "commandCode": false
-        },
-        "promoExpires": null,
-        "comparison": {
-          "normalizedDifference": 3133.8803225747542,
-          "advantagePercent": 223.1,
           "winner": "openCodeGo"
         }
       },
@@ -3498,6 +3459,43 @@
         "comparison": {
           "normalizedDifference": 14073.679611120215,
           "advantagePercent": 106.3344681729083,
+          "winner": "commandCode"
+        }
+      },
+      {
+        "canonicalModel": "grok47",
+        "displayName": "Grok 4.7",
+        "status": "matched",
+        "openCodeGo": {
+          "sourceName": "Grok 4.7",
+          "variantCount": 2,
+          "unlimited": false,
+          "averageAllowance": 15,
+          "averageRequestCost": 0.041358,
+          "averageRequestsPerMonth": 408.02263165530246,
+          "normalizedRequestsPer10": 408.02263165530246,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.027571999999999992
+        },
+        "commandCode": {
+          "sourceName": "Grok 4.7",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 20,
+          "averageRequestCost": 0.027572,
+          "averageRequestsPerMonth": 725.3735673872044,
+          "normalizedRequestsPer10": 673.5130616408583,
+          "paidMonthly": 10.77,
+          "effectiveRequestCostAtPaidPrice": 0.014847521999999998
+        },
+        "freeIncluded": {
+          "openCodeGo": false,
+          "commandCode": false
+        },
+        "promoExpires": null,
+        "comparison": {
+          "normalizedDifference": 265.4904299855558,
+          "advantagePercent": 65.06757453832662,
           "winner": "commandCode"
         }
       }
