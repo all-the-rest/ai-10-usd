@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T05:10:24.855Z",
+  "generatedAt": "2026-12-16T08:35:12.973Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -286,14 +286,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T05:08:21.650Z",
+      "fetchedAt": "2026-12-16T08:33:04.215Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T05:05:10.835Z",
+      "fetchedAt": "2026-12-16T07:08:35.444Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2380,8 +2380,18 @@
     {
       "canonicalModel": "museember11",
       "displayName": "Muse Ember 1.1",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
+      "status": "matched",
+      "openCodeGo": {
+        "sourceName": "Muse Ember 1.1",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 60,
+        "averageRequestCost": 0.0002127,
+        "averageRequestsPerMonth": 282087.44710860366,
+        "normalizedRequestsPer10": 282087.44710860366,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.00003545
+      },
       "commandCode": {
         "sourceName": "Muse Ember 1.1",
         "variantCount": 1,
@@ -2399,35 +2409,8 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
-      }
-    },
-    {
-      "canonicalModel": "museember11free",
-      "displayName": "Muse Ember 1.1 Free",
-      "status": "openCodeGoOnly",
-      "openCodeGo": {
-        "sourceName": "Muse Ember 1.1 Free",
-        "variantCount": 1,
-        "unlimited": true,
-        "normalizedRequestsPer10": null,
-        "averageRequestsPerMonth": null,
-        "averageAllowance": 0,
-        "averageRequestCost": 0,
-        "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0
-      },
-      "commandCode": null,
-      "freeIncluded": {
-        "openCodeGo": true,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
+        "normalizedDifference": 194780.90204249296,
+        "advantagePercent": 223.1,
         "winner": "openCodeGo"
       }
     },
@@ -3295,43 +3278,43 @@
     }
   ],
   "statistics": {
-    "matchedModels": 25,
-    "totalModels": 104,
+    "matchedModels": 26,
+    "totalModels": 103,
     "coverage": {
       "openCodeGo": 35,
       "commandCode": 86
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 25,
+        "count": 26,
         "min": 408.02263165530246,
         "max": 282485.8757062147,
-        "mean": 55913.902592369646,
-        "median": 13235.294117647058,
-        "p25": 4118.3899840755585,
-        "p75": 29009.611851393427
+        "mean": 64612.88507376325,
+        "median": 13359.462494884152,
+        "p25": 4223.436966120209,
+        "p75": 33707.42941787481
       },
       "commandCode": {
-        "count": 25,
+        "count": 26,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 34409.33045562898,
-        "median": 12706.656189893461,
-        "p25": 3511.7439741985145,
-        "p75": 27760.489932672208
+        "mean": 36443.83870987828,
+        "median": 13021.707201367928,
+        "p25": 3729.27474138297,
+        "p75": 47879.501088903824
       }
     },
     "normalizedDifference": {
-      "count": 25,
+      "count": 26,
       "min": 72.30080620844944,
       "max": 195056.0163109146,
-      "mean": 26218.576420599547,
-      "median": 5378.777284020336,
-      "p25": 915.993281769368,
-      "p75": 10595.59076284881
+      "mean": 32701.74279067237,
+      "median": 6010.475782841144,
+      "p25": 932.0461759474304,
+      "p75": 13204.157399052363
     },
     "winnerCounts": {
-      "openCodeGo": 8,
+      "openCodeGo": 9,
       "commandCode": 11,
       "draw": 6
     },
@@ -3407,6 +3390,43 @@
         "comparison": {
           "normalizedDifference": 195056.0163109146,
           "advantagePercent": 223.10000000000002,
+          "winner": "openCodeGo"
+        }
+      },
+      {
+        "canonicalModel": "museember11",
+        "displayName": "Muse Ember 1.1",
+        "status": "matched",
+        "openCodeGo": {
+          "sourceName": "Muse Ember 1.1",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 60,
+          "averageRequestCost": 0.0002127,
+          "averageRequestsPerMonth": 282087.44710860366,
+          "normalizedRequestsPer10": 282087.44710860366,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.00003545
+        },
+        "commandCode": {
+          "sourceName": "Muse Ember 1.1",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 20,
+          "averageRequestCost": 0.0002127,
+          "averageRequestsPerMonth": 94029.14903620123,
+          "normalizedRequestsPer10": 87306.5450661107,
+          "paidMonthly": 10.77,
+          "effectiveRequestCostAtPaidPrice": 0.00011453894999999999
+        },
+        "freeIncluded": {
+          "openCodeGo": false,
+          "commandCode": false
+        },
+        "promoExpires": null,
+        "comparison": {
+          "normalizedDifference": 194780.90204249296,
+          "advantagePercent": 223.1,
           "winner": "openCodeGo"
         }
       },
@@ -3592,43 +3612,6 @@
         "comparison": {
           "normalizedDifference": 14073.679611120215,
           "advantagePercent": 106.3344681729083,
-          "winner": "commandCode"
-        }
-      },
-      {
-        "canonicalModel": "grok47",
-        "displayName": "Grok 4.7",
-        "status": "matched",
-        "openCodeGo": {
-          "sourceName": "Grok 4.7",
-          "variantCount": 2,
-          "unlimited": false,
-          "averageAllowance": 15,
-          "averageRequestCost": 0.041358,
-          "averageRequestsPerMonth": 408.02263165530246,
-          "normalizedRequestsPer10": 408.02263165530246,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.027571999999999992
-        },
-        "commandCode": {
-          "sourceName": "Grok 4.7",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 20,
-          "averageRequestCost": 0.027572,
-          "averageRequestsPerMonth": 725.3735673872044,
-          "normalizedRequestsPer10": 673.5130616408583,
-          "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.014847521999999998
-        },
-        "freeIncluded": {
-          "openCodeGo": false,
-          "commandCode": false
-        },
-        "promoExpires": null,
-        "comparison": {
-          "normalizedDifference": 265.4904299855558,
-          "advantagePercent": 65.06757453832662,
           "winner": "commandCode"
         }
       }
