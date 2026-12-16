@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T10:04:58.639Z",
+  "generatedAt": "2026-12-16T13:10:36.139Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -286,14 +286,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T09:16:33.156Z",
+      "fetchedAt": "2026-12-16T13:08:11.170Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T09:15:54.541Z",
+      "fetchedAt": "2026-12-16T13:07:49.339Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1068,6 +1068,23 @@
     {
       "canonicalModel": "geminidecision1",
       "displayName": "Gemini Decision 1",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "geminidecision2",
+      "displayName": "Gemini Decision 2",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": null,
@@ -3279,7 +3296,7 @@
   ],
   "statistics": {
     "matchedModels": 26,
-    "totalModels": 103,
+    "totalModels": 104,
     "coverage": {
       "openCodeGo": 35,
       "commandCode": 86
