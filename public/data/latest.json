@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T17:09:56.087Z",
+  "generatedAt": "2026-12-16T19:04:09.900Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -286,14 +286,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T17:07:36.794Z",
+      "fetchedAt": "2026-12-16T19:01:37.818Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-16T17:06:39.343Z",
+      "fetchedAt": "2026-12-16T19:01:30.719Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1243,12 +1243,12 @@
         "sourceName": "GLM-5.3",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 70,
+        "averageAllowance": 60,
         "averageRequestCost": 0.014832799999999998,
-        "averageRequestsPerMonth": 4719.270805242436,
-        "normalizedRequestsPer10": 4381.867042936338,
+        "averageRequestsPerMonth": 4045.089261636374,
+        "normalizedRequestsPer10": 3755.8860368025757,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.0022821322285714284
+        "effectiveRequestCostAtPaidPrice": 0.0026624875999999996
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -1256,8 +1256,8 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 9101.763829184907,
-        "advantagePercent": 207.7142857142857,
+        "normalizedDifference": 9727.74483531867,
+        "advantagePercent": 259,
         "winner": "openCodeGo"
       }
     },
@@ -3295,7 +3295,7 @@
         "count": 24,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 32195.003652759788,
+        "mean": 32168.921110837546,
         "median": 11117.922538480503,
         "p25": 3378.112584152018,
         "p75": 27421.852779743505
@@ -3305,7 +3305,7 @@
       "count": 24,
       "min": 72.30080620844944,
       "max": 194780.90204249296,
-      "mean": 19172.21999731885,
+      "mean": 19198.302539241096,
       "median": 5269.279217641101,
       "p25": 786.0122555727385,
       "p75": 10535.952415822583
@@ -3316,6 +3316,43 @@
       "draw": 6
     },
     "biggestDifferences": [
+      {
+        "canonicalModel": "glm53",
+        "displayName": "GLM-5.3",
+        "status": "matched",
+        "openCodeGo": {
+          "sourceName": "GLM-5.3",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 200,
+          "averageRequestCost": 0.014832799999999998,
+          "averageRequestsPerMonth": 13483.630872121246,
+          "normalizedRequestsPer10": 13483.630872121246,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.0007416399999999999
+        },
+        "commandCode": {
+          "sourceName": "GLM-5.3",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 60,
+          "averageRequestCost": 0.014832799999999998,
+          "averageRequestsPerMonth": 4045.089261636374,
+          "normalizedRequestsPer10": 3755.8860368025757,
+          "paidMonthly": 10.77,
+          "effectiveRequestCostAtPaidPrice": 0.0026624875999999996
+        },
+        "freeIncluded": {
+          "openCodeGo": false,
+          "commandCode": false
+        },
+        "promoExpires": null,
+        "comparison": {
+          "normalizedDifference": 9727.74483531867,
+          "advantagePercent": 259,
+          "winner": "openCodeGo"
+        }
+      },
       {
         "canonicalModel": "museember11",
         "displayName": "Muse Ember 1.1",
@@ -3424,43 +3461,6 @@
         "comparison": {
           "normalizedDifference": 6642.174281661951,
           "advantagePercent": 223.09999999999994,
-          "winner": "openCodeGo"
-        }
-      },
-      {
-        "canonicalModel": "glm53",
-        "displayName": "GLM-5.3",
-        "status": "matched",
-        "openCodeGo": {
-          "sourceName": "GLM-5.3",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 200,
-          "averageRequestCost": 0.014832799999999998,
-          "averageRequestsPerMonth": 13483.630872121246,
-          "normalizedRequestsPer10": 13483.630872121246,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.0007416399999999999
-        },
-        "commandCode": {
-          "sourceName": "GLM-5.3",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 70,
-          "averageRequestCost": 0.014832799999999998,
-          "averageRequestsPerMonth": 4719.270805242436,
-          "normalizedRequestsPer10": 4381.867042936338,
-          "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.0022821322285714284
-        },
-        "freeIncluded": {
-          "openCodeGo": false,
-          "commandCode": false
-        },
-        "promoExpires": null,
-        "comparison": {
-          "normalizedDifference": 9101.763829184907,
-          "advantagePercent": 207.7142857142857,
           "winner": "openCodeGo"
         }
       },
@@ -3615,6 +3615,13 @@
     ],
     "outliers": [
       {
+        "model": "GLM-5.3",
+        "ratio": 3.59,
+        "advantagePercent": 259,
+        "winner": "openCodeGo",
+        "method": "Tukey IQR on log2 normalized-requests ratio"
+      },
+      {
         "model": "Muse Ember 1.1",
         "ratio": 3.231,
         "advantagePercent": 223.1,
@@ -3632,13 +3639,6 @@
         "model": "Step 5",
         "ratio": 3.2309999999999994,
         "advantagePercent": 223.09999999999994,
-        "winner": "openCodeGo",
-        "method": "Tukey IQR on log2 normalized-requests ratio"
-      },
-      {
-        "model": "GLM-5.3",
-        "ratio": 3.077142857142857,
-        "advantagePercent": 207.7142857142857,
         "winner": "openCodeGo",
         "method": "Tukey IQR on log2 normalized-requests ratio"
       }
