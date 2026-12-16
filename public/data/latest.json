@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T05:07:07.531Z",
+  "generatedAt": "2026-12-16T05:10:24.855Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -38,6 +38,35 @@
         }
       },
       "deepseekv4pro": {
+        "timezone": "UTC",
+        "peak": {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "windowsUtc": [
+            [
+              1,
+              4
+            ],
+            [
+              6,
+              10
+            ]
+          ]
+        },
+        "offPeak": {
+          "days": [
+            6,
+            7
+          ],
+          "allDay": true
+        }
+      },
+      "deepseekv41flash1214fast": {
         "timezone": "UTC",
         "peak": {
           "days": [
@@ -257,7 +286,7 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-15T19:04:56.617Z",
+      "fetchedAt": "2026-12-16T05:08:21.650Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
@@ -764,6 +793,60 @@
         "normalizedDifference": 9735.143412569814,
         "advantagePercent": 7.699999999999998,
         "winner": "draw"
+      }
+    },
+    {
+      "canonicalModel": "deepseekv41flash1214fast (Off-Peak)",
+      "displayName": "DeepSeek V4.1 Flash 1214 Fast (Off-Peak)",
+      "status": "openCodeGoOnly",
+      "openCodeGo": {
+        "sourceName": "DeepSeek V4.1 Flash 1214 Fast",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.0007344,
+        "averageRequestsPerMonth": 27233.11546840959,
+        "normalizedRequestsPer10": 27233.11546840959,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.0003672
+      },
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "deepseekv41flash1214fast (Peak)",
+      "displayName": "DeepSeek V4.1 Flash 1214 Fast (Peak)",
+      "status": "openCodeGoOnly",
+      "openCodeGo": {
+        "sourceName": "DeepSeek V4.1 Flash 1214 Fast",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.0014688,
+        "averageRequestsPerMonth": 13616.557734204795,
+        "normalizedRequestsPer10": 13616.557734204795,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.0007344
+      },
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
       }
     },
     {
@@ -3213,9 +3296,9 @@
   ],
   "statistics": {
     "matchedModels": 25,
-    "totalModels": 102,
+    "totalModels": 104,
     "coverage": {
-      "openCodeGo": 33,
+      "openCodeGo": 35,
       "commandCode": 86
     },
     "requestsPer10": {
