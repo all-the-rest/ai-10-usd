@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T23:35:46.620Z",
+  "generatedAt": "2026-12-17T23:46:23.222Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -293,7 +293,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-17T21:15:20.486Z",
+      "fetchedAt": "2026-12-17T23:44:22.788Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -2341,6 +2341,60 @@
       }
     },
     {
+      "canonicalModel": "mistral5flash",
+      "displayName": "Mistral 5 Flash",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Mistral 5 Flash",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.0015152,
+        "averageRequestsPerMonth": 9899.683210137277,
+        "normalizedRequestsPer10": 9191.90641609775,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.0010879136
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "mistral5nano",
+      "displayName": "Mistral 5 Nano",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Mistral 5 Nano",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.0007576,
+        "averageRequestsPerMonth": 19799.366420274553,
+        "normalizedRequestsPer10": 18383.8128321955,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.0005439568
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "mistrallarge4",
       "displayName": "Mistral Large 4",
       "status": "commandCodeOnly",
@@ -3073,25 +3127,23 @@
       "commandCode": {
         "sourceName": "SubQ Savant 1.4",
         "variantCount": 1,
-        "unlimited": true,
+        "unlimited": false,
         "averageAllowance": 15,
         "averageRequestCost": 0.000661,
-        "averageRequestsPerMonth": null,
-        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": 22692.8895612708,
+        "normalizedRequestsPer10": 21070.463845191087,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996,
-        "paidNormalizedRequestsPer10": 21070.463845191087,
-        "paidAverageRequestsPerMonth": 22692.8895612708
+        "effectiveRequestCostAtPaidPrice": 0.00047459799999999996
       },
       "freeIncluded": {
         "openCodeGo": false,
-        "commandCode": true
+        "commandCode": false
       },
-      "promoExpires": "2026-12-17",
+      "promoExpires": null,
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": "commandCode"
+        "winner": null
       }
     },
     {
@@ -3222,10 +3274,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 102,
+    "totalModels": 104,
     "coverage": {
       "openCodeGo": 33,
-      "commandCode": 84
+      "commandCode": 86
     },
     "requestsPer10": {
       "openCodeGo": {
