@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T01:56:27.039Z",
+  "generatedAt": "2026-12-18T19:11:34.373Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -286,14 +286,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-17T23:45:36.401Z",
+      "fetchedAt": "2026-12-18T19:09:32.863Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-17T23:44:22.788Z",
+      "fetchedAt": "2026-12-18T19:01:31.285Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1770,6 +1770,23 @@
     {
       "canonicalModel": "jev1140",
       "displayName": "Jev 1.14.0",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "jev116",
+      "displayName": "Jev 1.16",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": null,
@@ -3274,7 +3291,7 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 104,
+    "totalModels": 105,
     "coverage": {
       "openCodeGo": 33,
       "commandCode": 86
