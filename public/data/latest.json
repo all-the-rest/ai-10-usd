@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T19:11:34.373Z",
+  "generatedAt": "2026-12-18T23:49:38.300Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -293,7 +293,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-18T19:01:31.285Z",
+      "fetchedAt": "2026-12-18T23:47:38.341Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1105,6 +1105,33 @@
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
+      "canonicalModel": "geminihelium",
+      "displayName": "Gemini Helium",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Gemini Helium",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.006165,
+        "averageRequestsPerMonth": 2433.0900243309,
+        "normalizedRequestsPer10": 2259.1365128420616,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.00442647
+      },
       "freeIncluded": {
         "openCodeGo": false,
         "commandCode": false
@@ -3291,10 +3318,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 105,
+    "totalModels": 106,
     "coverage": {
       "openCodeGo": 33,
-      "commandCode": 86
+      "commandCode": 87
     },
     "requestsPer10": {
       "openCodeGo": {
