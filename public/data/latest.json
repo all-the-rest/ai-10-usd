@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T23:47:21.205Z",
+  "generatedAt": "2026-12-20T23:48:34.083Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -286,7 +286,7 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-20T05:01:06.198Z",
+      "fetchedAt": "2026-12-20T23:45:18.095Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
@@ -1289,6 +1289,33 @@
       }
     },
     {
+      "canonicalModel": "glm53fast",
+      "displayName": "GLM-5.3 Fast",
+      "status": "openCodeGoOnly",
+      "openCodeGo": {
+        "sourceName": "GLM-5.3 Fast",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.029665599999999997,
+        "averageRequestsPerMonth": 674.1815436060623,
+        "normalizedRequestsPer10": 674.1815436060623,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.014832799999999998
+      },
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "glm53flashx",
       "displayName": "GLM-5.3 FlashX",
       "status": "commandCodeOnly",
@@ -2008,6 +2035,33 @@
         "normalizedDifference": 324.4851432159421,
         "advantagePercent": 7.699999999999985,
         "winner": "draw"
+      }
+    },
+    {
+      "canonicalModel": "kimik31profast",
+      "displayName": "Kimi K3.1 Pro Fast",
+      "status": "openCodeGoOnly",
+      "openCodeGo": {
+        "sourceName": "Kimi K3.1 Pro Fast",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 20,
+        "averageRequestCost": 0.02644,
+        "averageRequestsPerMonth": 756.42965204236,
+        "normalizedRequestsPer10": 756.42965204236,
+        "paidMonthly": 10,
+        "effectiveRequestCostAtPaidPrice": 0.01322
+      },
+      "commandCode": null,
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
       }
     },
     {
@@ -3318,9 +3372,9 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 106,
+    "totalModels": 108,
     "coverage": {
-      "openCodeGo": 33,
+      "openCodeGo": 35,
       "commandCode": 87
     },
     "requestsPer10": {
