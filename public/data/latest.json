@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:12:28.481Z",
+  "generatedAt": "2026-12-21T19:02:58.541Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -293,7 +293,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-21T17:09:46.872Z",
+      "fetchedAt": "2026-12-21T19:00:45.104Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -3272,6 +3272,33 @@
       }
     },
     {
+      "canonicalModel": "subqsavant15",
+      "displayName": "SubQ Savant 1.5",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "SubQ Savant 1.5",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 30,
+        "averageRequestCost": 0.000661,
+        "averageRequestsPerMonth": 45385.7791225416,
+        "normalizedRequestsPer10": 42140.927690382174,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.00023729899999999998
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "hy3",
       "displayName": "Tencent Hy3",
       "status": "commandCodeOnly",
@@ -3372,10 +3399,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 108,
+    "totalModels": 109,
     "coverage": {
       "openCodeGo": 35,
-      "commandCode": 87
+      "commandCode": 88
     },
     "requestsPer10": {
       "openCodeGo": {
