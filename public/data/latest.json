@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T17:08:37.026Z",
+  "generatedAt": "2026-12-22T19:12:48.437Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -256,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-22T17:06:24.002Z",
+      "fetchedAt": "2026-12-22T19:05:05.413Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-22T15:01:27.353Z",
+      "fetchedAt": "2026-12-22T19:10:24.234Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -426,6 +426,33 @@
         "normalizedDifference": null,
         "advantagePercent": null,
         "winner": null
+      }
+    },
+    {
+      "canonicalModel": "cruxalpha",
+      "displayName": "Crux Alpha",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Crux Alpha",
+        "variantCount": 1,
+        "unlimited": true,
+        "normalizedRequestsPer10": null,
+        "averageRequestsPerMonth": null,
+        "averageAllowance": 0,
+        "averageRequestCost": 0,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": true
+      },
+      "promoExpires": "2027-01-05",
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": "commandCode"
       }
     },
     {
@@ -3342,10 +3369,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 108,
+    "totalModels": 109,
     "coverage": {
       "openCodeGo": 36,
-      "commandCode": 86
+      "commandCode": 87
     },
     "requestsPer10": {
       "openCodeGo": {
