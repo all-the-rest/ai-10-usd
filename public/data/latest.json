@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T19:02:58.541Z",
+  "generatedAt": "2026-12-22T02:19:34.768Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -217,36 +217,6 @@
         },
         "effectiveFrom": "2026-08-16T16:00:00Z"
       },
-      "deepseekv41flash": {
-        "timezone": "Asia/Shanghai",
-        "peak": {
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "windowsUtc": [
-            [
-              1,
-              4
-            ],
-            [
-              6,
-              10
-            ]
-          ]
-        },
-        "offPeak": {
-          "days": [
-            6,
-            7
-          ],
-          "allDay": true
-        },
-        "effectiveFrom": "2026-08-16T16:00:00Z"
-      },
       "deepseekv41flashfast": {
         "timezone": "Asia/Shanghai",
         "peak": {
@@ -286,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-21T17:07:44.927Z",
+      "fetchedAt": "2026-12-22T02:17:48.167Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-21T19:00:45.104Z",
+      "fetchedAt": "2026-12-22T02:16:41.388Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -432,30 +402,30 @@
       }
     },
     {
-      "canonicalModel": "cruxalpha",
-      "displayName": "Crux Alpha",
+      "canonicalModel": "claudesonnet56",
+      "displayName": "Claude Sonnet 5.6",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": {
-        "sourceName": "Crux Alpha",
+        "sourceName": "Claude Sonnet 5.6",
         "variantCount": 1,
-        "unlimited": true,
-        "normalizedRequestsPer10": null,
-        "averageRequestsPerMonth": null,
-        "averageAllowance": 0,
-        "averageRequestCost": 0,
+        "unlimited": false,
+        "averageAllowance": 10,
+        "averageRequestCost": 0.0086,
+        "averageRequestsPerMonth": 1162.7906976744187,
+        "normalizedRequestsPer10": 1079.6571009047527,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0
+        "effectiveRequestCostAtPaidPrice": 0.0092622
       },
       "freeIncluded": {
         "openCodeGo": false,
-        "commandCode": true
+        "commandCode": false
       },
-      "promoExpires": "2026-12-22",
+      "promoExpires": null,
       "comparison": {
         "normalizedDifference": null,
         "advantagePercent": null,
-        "winner": "commandCode"
+        "winner": null
       }
     },
     {
@@ -665,60 +635,6 @@
         "normalizedDifference": 915.993281769368,
         "advantagePercent": 23.80068090374498,
         "winner": "commandCode"
-      }
-    },
-    {
-      "canonicalModel": "deepseekv41flash (Off-Peak)",
-      "displayName": "DeepSeek V4.1 Flash (Off-Peak)",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
-      "commandCode": {
-        "sourceName": "DeepSeek V4.1 Flash",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 100,
-        "averageRequestCost": 0.0003672,
-        "averageRequestsPerMonth": 272331.1546840959,
-        "normalizedRequestsPer10": 252860.86785895625,
-        "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.000039547439999999996
-      },
-      "freeIncluded": {
-        "openCodeGo": false,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
-      }
-    },
-    {
-      "canonicalModel": "deepseekv41flash (Peak)",
-      "displayName": "DeepSeek V4.1 Flash (Peak)",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
-      "commandCode": {
-        "sourceName": "DeepSeek V4.1 Flash",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 100,
-        "averageRequestCost": 0.0007344,
-        "averageRequestsPerMonth": 136165.57734204794,
-        "normalizedRequestsPer10": 126430.43392947812,
-        "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.00007909487999999999
-      },
-      "freeIncluded": {
-        "openCodeGo": false,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
       }
     },
     {
@@ -3399,10 +3315,10 @@
   ],
   "statistics": {
     "matchedModels": 24,
-    "totalModels": 109,
+    "totalModels": 107,
     "coverage": {
       "openCodeGo": 35,
-      "commandCode": 88
+      "commandCode": 86
     },
     "requestsPer10": {
       "openCodeGo": {
