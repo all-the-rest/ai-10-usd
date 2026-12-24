@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T05:12:03.133Z",
+  "generatedAt": "2026-12-24T07:06:53.570Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -263,7 +263,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-24T05:02:08.905Z",
+      "fetchedAt": "2026-12-24T07:04:50.047Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -3360,6 +3360,33 @@
       }
     },
     {
+      "canonicalModel": "tencenthy41flash",
+      "displayName": "Tencent Hy4.1 Flash",
+      "status": "commandCodeOnly",
+      "openCodeGo": null,
+      "commandCode": {
+        "sourceName": "Tencent Hy4.1 Flash",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.000251522,
+        "averageRequestsPerMonth": 59636.930367920104,
+        "normalizedRequestsPer10": 55373.19439918301,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.000180592796
+      },
+      "freeIncluded": {
+        "openCodeGo": false,
+        "commandCode": false
+      },
+      "promoExpires": null,
+      "comparison": {
+        "normalizedDifference": null,
+        "advantagePercent": null,
+        "winner": null
+      }
+    },
+    {
       "canonicalModel": "textembedding3small",
       "displayName": "text-embedding-3-small",
       "status": "commandCodeOnly",
@@ -3379,10 +3406,10 @@
   ],
   "statistics": {
     "matchedModels": 26,
-    "totalModels": 109,
+    "totalModels": 110,
     "coverage": {
       "openCodeGo": 37,
-      "commandCode": 87
+      "commandCode": 88
     },
     "requestsPer10": {
       "openCodeGo": {
