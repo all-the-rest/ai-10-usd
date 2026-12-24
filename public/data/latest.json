@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T22:40:59.493Z",
+  "generatedAt": "2026-12-24T00:38:28.697Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -217,7 +217,7 @@
         },
         "effectiveFrom": "2026-08-16T16:00:00Z"
       },
-      "deepseekv41flashfast": {
+      "deepseekv41flashfast1214": {
         "timezone": "Asia/Shanghai",
         "peak": {
           "days": [
@@ -263,7 +263,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-23T19:04:17.447Z",
+      "fetchedAt": "2026-12-24T00:36:07.658Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -793,12 +793,12 @@
       }
     },
     {
-      "canonicalModel": "deepseekv41flashfast (Off-Peak)",
-      "displayName": "DeepSeek V4.1 Flash Fast (Off-Peak)",
+      "canonicalModel": "deepseekv41flashfast1214 (Off-Peak)",
+      "displayName": "DeepSeek V4.1 Flash Fast 1214 (Off-Peak)",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": {
-        "sourceName": "DeepSeek V4.1 Flash Fast",
+        "sourceName": "DeepSeek V4.1 Flash Fast 1214",
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 45,
@@ -820,12 +820,12 @@
       }
     },
     {
-      "canonicalModel": "deepseekv41flashfast (Peak)",
-      "displayName": "DeepSeek V4.1 Flash Fast (Peak)",
+      "canonicalModel": "deepseekv41flashfast1214 (Peak)",
+      "displayName": "DeepSeek V4.1 Flash Fast 1214 (Peak)",
       "status": "commandCodeOnly",
       "openCodeGo": null,
       "commandCode": {
-        "sourceName": "DeepSeek V4.1 Flash Fast",
+        "sourceName": "DeepSeek V4.1 Flash Fast 1214",
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 45,
