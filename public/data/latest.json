@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:40:12.281Z",
+  "generatedAt": "2026-12-24T05:12:03.133Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -256,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-24T00:37:52.524Z",
+      "fetchedAt": "2026-12-24T05:08:59.691Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-24T00:36:07.658Z",
+      "fetchedAt": "2026-12-24T05:02:08.905Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1569,11 +1569,11 @@
       }
     },
     {
-      "canonicalModel": "hy4flash",
-      "displayName": "Hy4 flash",
+      "canonicalModel": "hy41flash",
+      "displayName": "Hy4.1 flash",
       "status": "openCodeGoOnly",
       "openCodeGo": {
-        "sourceName": "Hy4 flash",
+        "sourceName": "Hy4.1 flash",
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 100,
