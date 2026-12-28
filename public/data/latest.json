@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T05:05:29.723Z",
+  "generatedAt": "2026-12-28T22:32:48.864Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -256,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-28T05:02:37.798Z",
+      "fetchedAt": "2026-12-28T22:30:43.199Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-28T05:03:10.292Z",
+      "fetchedAt": "2026-12-28T19:03:33.973Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -3178,12 +3178,12 @@
         "sourceName": "SubQ Savant 1.4",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 30,
+        "averageAllowance": 60,
         "averageRequestCost": 0.000661,
-        "averageRequestsPerMonth": 45385.7791225416,
-        "normalizedRequestsPer10": 45385.7791225416,
+        "averageRequestsPerMonth": 90771.5582450832,
+        "normalizedRequestsPer10": 90771.5582450832,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.00022033333333333334
+        "effectiveRequestCostAtPaidPrice": 0.00011016666666666667
       },
       "commandCode": {
         "sourceName": "SubQ Savant 1.4",
@@ -3202,8 +3202,8 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 24315.315277350513,
-        "advantagePercent": 115.39999999999999,
+        "normalizedDifference": 69701.09439989211,
+        "advantagePercent": 330.79999999999995,
         "winner": "openCodeGo"
       }
     },
@@ -3215,12 +3215,12 @@
         "sourceName": "SubQ Savant 1.5",
         "variantCount": 1,
         "unlimited": false,
-        "averageAllowance": 30,
+        "averageAllowance": 60,
         "averageRequestCost": 0.000661,
-        "averageRequestsPerMonth": 45385.7791225416,
-        "normalizedRequestsPer10": 45385.7791225416,
+        "averageRequestsPerMonth": 90771.5582450832,
+        "normalizedRequestsPer10": 90771.5582450832,
         "paidMonthly": 10,
-        "effectiveRequestCostAtPaidPrice": 0.00022033333333333334
+        "effectiveRequestCostAtPaidPrice": 0.00011016666666666667
       },
       "commandCode": {
         "sourceName": "SubQ Savant 1.5",
@@ -3239,9 +3239,9 @@
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": 3244.8514321594266,
-        "advantagePercent": 7.699999999999998,
-        "winner": "draw"
+        "normalizedDifference": 48630.63055470103,
+        "advantagePercent": 115.39999999999999,
+        "winner": "openCodeGo"
       }
     },
     {
@@ -3399,7 +3399,7 @@
         "count": 27,
         "min": 408.02263165530246,
         "max": 282087.44710860366,
-        "mean": 45146.11521592778,
+        "mean": 48508.02478056049,
         "median": 13483.630872121246,
         "p25": 3983.4955729199814,
         "p75": 32141.490229047682
@@ -3418,17 +3418,54 @@
       "count": 27,
       "min": 72.30080620844944,
       "max": 194780.90204249296,
-      "mean": 17889.168382473108,
-      "median": 3244.8514321594266,
+      "mean": 21251.077947105823,
+      "median": 5159.781151261866,
       "p25": 484.21970853837956,
-      "p75": 10555.831864831325
+      "p75": 12334.635186984513
     },
     "winnerCounts": {
-      "openCodeGo": 6,
+      "openCodeGo": 7,
       "commandCode": 12,
-      "draw": 9
+      "draw": 8
     },
     "biggestDifferences": [
+      {
+        "canonicalModel": "subqsavant14",
+        "displayName": "SubQ Savant 1.4",
+        "status": "matched",
+        "openCodeGo": {
+          "sourceName": "SubQ Savant 1.4",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 60,
+          "averageRequestCost": 0.000661,
+          "averageRequestsPerMonth": 90771.5582450832,
+          "normalizedRequestsPer10": 90771.5582450832,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.00011016666666666667
+        },
+        "commandCode": {
+          "sourceName": "SubQ Savant 1.4",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 15,
+          "averageRequestCost": 0.000661,
+          "averageRequestsPerMonth": 22692.8895612708,
+          "normalizedRequestsPer10": 21070.463845191087,
+          "paidMonthly": 10.77,
+          "effectiveRequestCostAtPaidPrice": 0.00047459799999999996
+        },
+        "freeIncluded": {
+          "openCodeGo": false,
+          "commandCode": false
+        },
+        "promoExpires": null,
+        "comparison": {
+          "normalizedDifference": 69701.09439989211,
+          "advantagePercent": 330.79999999999995,
+          "winner": "openCodeGo"
+        }
+      },
       {
         "canonicalModel": "glm53",
         "displayName": "GLM-5.3",
@@ -3578,30 +3615,30 @@
         }
       },
       {
-        "canonicalModel": "subqsavant14",
-        "displayName": "SubQ Savant 1.4",
+        "canonicalModel": "subqsavant15",
+        "displayName": "SubQ Savant 1.5",
         "status": "matched",
         "openCodeGo": {
-          "sourceName": "SubQ Savant 1.4",
+          "sourceName": "SubQ Savant 1.5",
+          "variantCount": 1,
+          "unlimited": false,
+          "averageAllowance": 60,
+          "averageRequestCost": 0.000661,
+          "averageRequestsPerMonth": 90771.5582450832,
+          "normalizedRequestsPer10": 90771.5582450832,
+          "paidMonthly": 10,
+          "effectiveRequestCostAtPaidPrice": 0.00011016666666666667
+        },
+        "commandCode": {
+          "sourceName": "SubQ Savant 1.5",
           "variantCount": 1,
           "unlimited": false,
           "averageAllowance": 30,
           "averageRequestCost": 0.000661,
           "averageRequestsPerMonth": 45385.7791225416,
-          "normalizedRequestsPer10": 45385.7791225416,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.00022033333333333334
-        },
-        "commandCode": {
-          "sourceName": "SubQ Savant 1.4",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 15,
-          "averageRequestCost": 0.000661,
-          "averageRequestsPerMonth": 22692.8895612708,
-          "normalizedRequestsPer10": 21070.463845191087,
+          "normalizedRequestsPer10": 42140.927690382174,
           "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.00047459799999999996
+          "effectiveRequestCostAtPaidPrice": 0.00023729899999999998
         },
         "freeIncluded": {
           "openCodeGo": false,
@@ -3609,7 +3646,7 @@
         },
         "promoExpires": null,
         "comparison": {
-          "normalizedDifference": 24315.315277350513,
+          "normalizedDifference": 48630.63055470103,
           "advantagePercent": 115.39999999999999,
           "winner": "openCodeGo"
         }
@@ -3687,46 +3724,16 @@
           "advantagePercent": 65.06757453832662,
           "winner": "commandCode"
         }
-      },
-      {
-        "canonicalModel": "gpt6luna",
-        "displayName": "GPT 6 Luna",
-        "status": "matched",
-        "openCodeGo": {
-          "sourceName": "GPT 6 Luna",
-          "variantCount": 2,
-          "unlimited": false,
-          "averageAllowance": 15,
-          "averageRequestCost": 0.00099975,
-          "averageRequestsPerMonth": 16713.382965918463,
-          "normalizedRequestsPer10": 16713.382965918463,
-          "paidMonthly": 10,
-          "effectiveRequestCostAtPaidPrice": 0.0006665
-        },
-        "commandCode": {
-          "sourceName": "GPT-6 Luna",
-          "variantCount": 1,
-          "unlimited": false,
-          "averageAllowance": 20,
-          "averageRequestCost": 0.00068,
-          "averageRequestsPerMonth": 29411.76470588235,
-          "normalizedRequestsPer10": 27308.973728767272,
-          "paidMonthly": 10.77,
-          "effectiveRequestCostAtPaidPrice": 0.00036618
-        },
-        "freeIncluded": {
-          "openCodeGo": false,
-          "commandCode": false
-        },
-        "promoExpires": null,
-        "comparison": {
-          "normalizedDifference": 10595.59076284881,
-          "advantagePercent": 63.39584741434508,
-          "winner": "commandCode"
-        }
       }
     ],
     "outliers": [
+      {
+        "model": "SubQ Savant 1.4",
+        "ratio": 4.308,
+        "advantagePercent": 330.79999999999995,
+        "winner": "openCodeGo",
+        "method": "Tukey IQR on log2 normalized-requests ratio"
+      },
       {
         "model": "GLM-5.3",
         "ratio": 3.59,
@@ -3746,27 +3753,6 @@
         "ratio": 3.2309999999999994,
         "advantagePercent": 223.09999999999994,
         "winner": "openCodeGo",
-        "method": "Tukey IQR on log2 normalized-requests ratio"
-      },
-      {
-        "model": "Qwen3.7 Plus",
-        "ratio": 2.2887737270262125,
-        "advantagePercent": 128.87737270262124,
-        "winner": "openCodeGo",
-        "method": "Tukey IQR on log2 normalized-requests ratio"
-      },
-      {
-        "model": "SubQ Savant 1.4",
-        "ratio": 2.154,
-        "advantagePercent": 115.39999999999999,
-        "winner": "openCodeGo",
-        "method": "Tukey IQR on log2 normalized-requests ratio"
-      },
-      {
-        "model": "Claude Haiku 5.5",
-        "ratio": 0.48464999999999997,
-        "advantagePercent": 106.3344681729083,
-        "winner": "commandCode",
         "method": "Tukey IQR on log2 normalized-requests ratio"
       }
     ]
