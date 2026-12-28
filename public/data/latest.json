@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T02:40:04.550Z",
+  "generatedAt": "2026-12-28T05:05:29.723Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -256,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-28T00:07:02.006Z",
+      "fetchedAt": "2026-12-28T05:02:37.798Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-28T00:05:42.911Z",
+      "fetchedAt": "2026-12-28T05:03:10.292Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -1983,7 +1983,7 @@
     {
       "canonicalModel": "kimik32flash",
       "displayName": "Kimi K3.2 Flash",
-      "status": "openCodeGoOnly",
+      "status": "matched",
       "openCodeGo": {
         "sourceName": "Kimi K3.2 Flash",
         "variantCount": 1,
@@ -1995,16 +1995,26 @@
         "paidMonthly": 10,
         "effectiveRequestCostAtPaidPrice": 0.0004896
       },
-      "commandCode": null,
+      "commandCode": {
+        "sourceName": "Kimi K3.2 Flash",
+        "variantCount": 1,
+        "unlimited": false,
+        "averageAllowance": 15,
+        "averageRequestCost": 0.0007344,
+        "averageRequestsPerMonth": 20424.83660130719,
+        "normalizedRequestsPer10": 18964.565089421718,
+        "paidMonthly": 10.77,
+        "effectiveRequestCostAtPaidPrice": 0.0005272991999999999
+      },
       "freeIncluded": {
         "openCodeGo": false,
         "commandCode": false
       },
       "promoExpires": null,
       "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
+        "normalizedDifference": 1460.2715118854721,
+        "advantagePercent": 7.7,
+        "winner": "draw"
       }
     },
     {
@@ -3378,45 +3388,45 @@
     }
   ],
   "statistics": {
-    "matchedModels": 26,
+    "matchedModels": 27,
     "totalModels": 109,
     "coverage": {
       "openCodeGo": 37,
-      "commandCode": 87
+      "commandCode": 88
     },
     "requestsPer10": {
       "openCodeGo": {
-        "count": 26,
+        "count": 27,
         "min": 408.02263165530246,
         "max": 282087.44710860366,
-        "mean": 46096.93362418241,
-        "median": 13359.462494884152,
-        "p25": 3916.048367342193,
-        "p75": 33707.42941787481
+        "mean": 45146.11521592778,
+        "median": 13483.630872121246,
+        "p25": 3983.4955729199814,
+        "p75": 32141.490229047682
       },
       "commandCode": {
-        "count": 26,
+        "count": 27,
         "min": 673.5130616408583,
         "max": 252860.86785895625,
-        "mean": 32152.609499635157,
-        "median": 13021.707201367928,
-        "p25": 3870.437719861486,
-        "p75": 27647.610881695975
+        "mean": 31664.163410367986,
+        "median": 13336.758212842393,
+        "p25": 3984.989402920397,
+        "p75": 27534.731830719742
       }
     },
     "normalizedDifference": {
-      "count": 26,
+      "count": 27,
       "min": 72.30080620844944,
       "max": 194780.90204249296,
-      "mean": 18521.049031341863,
-      "median": 4202.3162917106465,
-      "p25": 440.14444276061477,
-      "p75": 10575.711313840067
+      "mean": 17889.168382473108,
+      "median": 3244.8514321594266,
+      "p25": 484.21970853837956,
+      "p75": 10555.831864831325
     },
     "winnerCounts": {
       "openCodeGo": 6,
       "commandCode": 12,
-      "draw": 8
+      "draw": 9
     },
     "biggestDifferences": [
       {
