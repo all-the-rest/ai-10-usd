@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T23:05:52.816Z",
+  "generatedAt": "2026-12-28T23:08:19.891Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -263,7 +263,7 @@
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-28T19:03:33.973Z",
+      "fetchedAt": "2026-12-28T23:05:58.313Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -856,11 +856,11 @@
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 10,
-        "averageRequestCost": 0.000918,
-        "averageRequestsPerMonth": 10893.246187363835,
-        "normalizedRequestsPer10": 10114.43471435825,
+        "averageRequestCost": 0.0029376,
+        "averageRequestsPerMonth": 3404.1394335511986,
+        "normalizedRequestsPer10": 3160.7608482369533,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.000988686
+        "effectiveRequestCostAtPaidPrice": 0.0031637951999999997
       },
       "freeIncluded": {
         "openCodeGo": false,
