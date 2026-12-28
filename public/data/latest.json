@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T02:15:38.618Z",
+  "generatedAt": "2026-12-28T00:07:47.150Z",
   "targetMonthlyPrice": 10,
   "peakWindows": {
     "openCodeGo": null,
@@ -256,14 +256,14 @@
   "sources": {
     "openCodeGo": {
       "url": "https://ocgo-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-26T23:52:46.946Z",
+      "fetchedAt": "2026-12-27T13:05:55.983Z",
       "planName": "OpenCode Go",
       "paidMonthly": 10,
       "monthlyCredit": 60
     },
     "commandCode": {
       "url": "https://cc-pricing.all-the.rest/data/latest.json",
-      "fetchedAt": "2026-12-26T23:51:34.990Z",
+      "fetchedAt": "2026-12-28T00:05:42.911Z",
       "planId": "goat",
       "planName": "GOAT",
       "advertisedMonthly": 10,
@@ -856,11 +856,11 @@
         "variantCount": 1,
         "unlimited": false,
         "averageAllowance": 10,
-        "averageRequestCost": 0.0029376,
-        "averageRequestsPerMonth": 3404.1394335511986,
-        "normalizedRequestsPer10": 3160.7608482369533,
+        "averageRequestCost": 0.000918,
+        "averageRequestsPerMonth": 10893.246187363835,
+        "normalizedRequestsPer10": 10114.43471435825,
         "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.0031637951999999997
+        "effectiveRequestCostAtPaidPrice": 0.000988686
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -1813,33 +1813,6 @@
         "normalizedRequestsPer10": 3112.6554032118247,
         "paidMonthly": 10.77,
         "effectiveRequestCostAtPaidPrice": 0.003212691
-      },
-      "freeIncluded": {
-        "openCodeGo": false,
-        "commandCode": false
-      },
-      "promoExpires": null,
-      "comparison": {
-        "normalizedDifference": null,
-        "advantagePercent": null,
-        "winner": null
-      }
-    },
-    {
-      "canonicalModel": "kimik26",
-      "displayName": "Kimi K2.6",
-      "status": "commandCodeOnly",
-      "openCodeGo": null,
-      "commandCode": {
-        "sourceName": "Kimi K2.6",
-        "variantCount": 1,
-        "unlimited": false,
-        "averageAllowance": 20,
-        "averageRequestCost": 0.009408,
-        "averageRequestsPerMonth": 2125.8503401360545,
-        "normalizedRequestsPer10": 1973.8628970622603,
-        "paidMonthly": 10.77,
-        "effectiveRequestCostAtPaidPrice": 0.005066208
       },
       "freeIncluded": {
         "openCodeGo": false,
@@ -3406,10 +3379,10 @@
   ],
   "statistics": {
     "matchedModels": 26,
-    "totalModels": 110,
+    "totalModels": 109,
     "coverage": {
       "openCodeGo": 37,
-      "commandCode": 88
+      "commandCode": 87
     },
     "requestsPer10": {
       "openCodeGo": {
